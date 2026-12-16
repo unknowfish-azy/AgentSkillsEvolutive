@@ -14,7 +14,16 @@
     "nba_video_evidence": "nba-cv-pipeline",
     "nba_annotation_audit": "nba-cv-pipeline",
     "training_dispatch": "nba-cv-pipeline",
-    "training_supervision": "nba-cv-pipeline"
+    "training_supervision": "nba-cv-pipeline",
+    "web_auth_or_admin": "web-auth-admin-kit",
+    "user_register_login": "web-auth-admin-kit",
+    "admin_manage_accounts": "web-auth-admin-kit",
+    "role_permission_ban_appeal": "web-auth-admin-kit",
+    "frontend_design_or_ui": "frontend-design-system",
+    "responsive_pc_and_mobile": "frontend-design-system",
+    "design_tokens_or_theme": "frontend-design-system",
+    "a11y_or_visual_regression": "frontend-design-system",
+    "frontend_deploy_docker_k8s": "frontend-design-system"
   },
   "skills": [
     {
@@ -1056,6 +1065,115 @@
         "把分数当校准概率"
       ],
       "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "web-auth-admin-kit",
+      "version": "1.0.0",
+      "status": "reference",
+      "branch": "skill/web-auth-admin-kit",
+      "path": "skills/web-auth-admin-kit",
+      "one_liner": "Web 项目的账号体系与管理员后台参考实现：注册/登录/刷新令牌轮换/密码找回/三级角色/三层防爆破/封禁申诉/审计/Flyway 迁移，每条能力配验收标准。",
+      "domain": "web/auth+admin",
+      "input_formats": [
+        "java",
+        "kotlin",
+        "sql",
+        "typescript",
+        "vue",
+        "yaml"
+      ],
+      "output_formats": [
+        "java",
+        "sql",
+        "typescript",
+        "vue",
+        "yaml",
+        "markdown"
+      ],
+      "entrypoint": "SKILL.md",
+      "entrypoints": [
+        "SKILL.md",
+        "scripts/audit_auth.py",
+        "templates/java/AuthService.java",
+        "templates/java/SecurityConfig.java",
+        "templates/sql/V1__init.sql",
+        "templates/vue/authStore.ts",
+        "tests/AuthFlowTest.java"
+      ],
+      "requires": [
+        "JDK 17+",
+        "Maven 3.9+",
+        "MySQL 8.0+ 或 PostgreSQL 14+",
+        "Python 3.9+ (仅 audit_auth.py)"
+      ],
+      "not_for": [
+        "纯静态站点或无账号体系的内容站",
+        "只需第三方登录（GitHub/Google）的场景",
+        "金融级强合规（KYC、硬件密钥）"
+      ],
+      "gaps_addressed": 14,
+      "verification": "python scripts/audit_auth.py --root <backend> --strict，基线 12 PASS / 0 FAIL / 2 SKIP",
+      "evidence_policy": "静态审计只判断「有没有做的痕迹」，最终以 references/security-checklist.md 的手工清单为准。"
+    },
+    {
+      "name": "frontend-design-system",
+      "version": "1.0.0",
+      "status": "reference",
+      "branch": "skill/frontend-design-system",
+      "path": "skills/frontend-design-system",
+      "one_liner": "可直接落地的前端设计系统与交付规范：三层设计令牌、PC/移动双端、液态玻璃主题、三档动效、无障碍与视觉回归门禁、Docker/Nginx/K8s 部署。",
+      "domain": "web/frontend+design",
+      "input_formats": [
+        "vue",
+        "typescript",
+        "javascript",
+        "css",
+        "scss",
+        "html",
+        "yaml"
+      ],
+      "output_formats": [
+        "css",
+        "vue",
+        "typescript",
+        "yaml",
+        "dockerfile",
+        "nginx",
+        "markdown"
+      ],
+      "entrypoint": "SKILL.md",
+      "entrypoints": [
+        "SKILL.md",
+        "scripts/audit_ui.py",
+        "templates/styles/tokens.css",
+        "templates/styles/base.css",
+        "templates/styles/components.css",
+        "templates/styles/motion.css",
+        "templates/styles/mobile-glass.css",
+        "templates/compose/AppShell.vue",
+        "templates/checks/visual-check.mjs",
+        "templates/checks/a11y-check.mjs"
+      ],
+      "requires": [
+        "Node.js 20+",
+        "npm / pnpm",
+        "Python 3.9+ (仅 audit_ui.py)",
+        "Docker (仅容器化部署)"
+      ],
+      "not_for": [
+        "纯后端接口项目",
+        "已有专业设计稿需像素级还原",
+        "强品牌 VI 场景（需先替换第 1 层色板）"
+      ],
+      "breakpoints": [
+        1440,
+        1280,
+        900,
+        768,
+        390
+      ],
+      "verification": "python scripts/audit_ui.py --root <web> --strict，基线 13 PASS / 0 FAIL / 1 SKIP",
+      "evidence_policy": "令牌是唯一改动点；视觉基线需人工确认后更新，不得直接覆盖。"
     }
   ]
 }

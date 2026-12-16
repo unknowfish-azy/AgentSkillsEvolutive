@@ -33,8 +33,11 @@
 | 本地 WorkBuddy 模式技能 | 2 | 收录 |
 | NBAcv-py-tools 项目技能 | 1 | 收录（仅源码文本，产物不入库） |
 | **本次新增合计** | **37** | 全部建立 `skill/<name>` 分支 |
+| 外部仓库能力提取（参考实现） | 2 | `web-auth-admin-kit`（来源 `Familyspace_Tongmeng`）、`frontend-design-system`（来源 `yinling_medical`）：提取能力模型与不足点后**重新实现**，不复制原仓库源码；建立独立分支 |
 | 仓库既有稳定技能 | 2 | 保留，摘要卡同步 |
-| **目录总数** | **39** | 见 `skills.json` |
+| **目录总数** | **41** | 见 `skills.json` |
+
+> 两条「参考实现」技能不是本地扫描产物，而是按用户指定仓库做能力提取：`Familyspace_Tongmeng` 的账号体系与其 README 列出的 14 条不足、`yinling_medical` 的前端设计与部署实现。原始仓库仅作为能力模型来源，实现代码全部重写，许可与原仓库保持一致（MIT）。
 
 ---
 
