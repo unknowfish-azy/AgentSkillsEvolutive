@@ -1,0 +1,13 @@
+{
+  "name": "demo-video-director",
+  "version": "1.0.0",
+  "status": "stable",
+  "branch": "skill/demo-video-director",
+  "domain": "media/video",
+  "one_liner": "把真实页面录屏剪成带红框箭头、鼠标轨迹、点击环、章节卡、配音与烧录字幕的展示片。",
+  "input_formats": ["storyboard.json", "webm", "png|jpg", "wav"],
+  "output_formats": ["mp4 1920x1080@30 H.264", "render-report.json"],
+  "entrypoint": "scripts/composite.py",
+  "requires": ["ffmpeg+ffprobe(libass)", "python>=3.10", "pillow", "numpy"],
+  "not_for": ["纯素材剪辑", "短视频混剪", "字幕搬运"]
+}

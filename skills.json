@@ -1,0 +1,114 @@
+{
+  "schema": "agentskills.catalog/1.0",
+  "name": "AgentSkillsEvolutive",
+  "description": "持续进化的 Agent Skills 仓库：主干放目录与契约，每个技能在自己的分支上迭代叠加。",
+  "updated": "2026-12-16",
+  "reading_order": [
+    "README.md",
+    "skills.json",
+    "skills/<name>/README.md",
+    "skills/<name>/SKILL.md"
+  ],
+  "selection_hint": {
+    "video_or_demo": "demo-video-director",
+    "nba_video_evidence": "nba-cv-pipeline",
+    "nba_annotation_audit": "nba-cv-pipeline",
+    "training_dispatch": "nba-cv-pipeline",
+    "training_supervision": "nba-cv-pipeline"
+  },
+  "skills": [
+    {
+      "name": "demo-video-director",
+      "version": "1.0.0",
+      "status": "stable",
+      "branch": "skill/demo-video-director",
+      "path": "skills/demo-video-director",
+      "one_liner": "把真实页面录屏剪成带红框箭头、鼠标轨迹、点击环、章节卡、配音与烧录字幕的展示片。",
+      "domain": "media/video",
+      "input_formats": [
+        "storyboard.json",
+        "screen-recording/webm",
+        "still-image/png|jpg",
+        "voice/wav"
+      ],
+      "output_formats": [
+        "video/mp4 (1920x1080, 30fps, H.264)",
+        "json/render-report"
+      ],
+      "entrypoint": "scripts/composite.py",
+      "entrypoints": [
+        "scripts/record_pages.py",
+        "scripts/build_cards.py",
+        "scripts/synthesize_voice.py",
+        "scripts/composite.py",
+        "scripts/qc.py"
+      ],
+      "requires": [
+        "ffmpeg+ffprobe (with libass)",
+        "python>=3.10",
+        "pillow",
+        "numpy",
+        "playwright (录制时)",
+        "edge-tts 或 F5-TTS (配音时)"
+      ],
+      "not_for": [
+        "纯素材剪辑",
+        "短视频混剪",
+        "字幕搬运"
+      ],
+      "evidence_policy": "storyboard.json 是唯一事实来源；交付必须过 qc.py。"
+    },
+    {
+      "name": "nba-cv-pipeline",
+      "version": "1.1.0",
+      "status": "stable",
+      "branch": "skill/nba-cv-pipeline",
+      "path": "skills/nba-cv-pipeline",
+      "one_liner": "NBA 比赛视频的证据链：骨骼/身份/在场证据 → 数据审计 → 训练派发 → 训练监督哨兵。",
+      "domain": "cv/evidence+mlops",
+      "input_formats": [
+        "video/mp4",
+        "image/frames-dir",
+        "labelme/json",
+        "pose17/json",
+        "tracks/jsonl",
+        "python-training-script"
+      ],
+      "output_formats": [
+        "jsonl/evidence",
+        "json/trajectories",
+        "jsonl/presence",
+        "jsonl/review-queue",
+        "json/run-manifest",
+        "markdown/supervision-report"
+      ],
+      "entrypoint": "scripts/run_cv_tools.py",
+      "entrypoints": [
+        "scripts/run_cv_tools.py",
+        "scripts/video_identity_pipeline.py",
+        "scripts/identity_evidence.py",
+        "scripts/skeleton_labeler.py",
+        "scripts/nba_data_guard.py",
+        "scripts/basketball_track_guard.py",
+        "scripts/shot_event_fsm.py",
+        "scripts/evaluate_acceptance.py",
+        "modules/nba-assist (训练派发服务)",
+        "modules/sentry (C# 监督哨兵)"
+      ],
+      "requires": [
+        "python>=3.10",
+        "ffmpeg+ffprobe",
+        "ultralytics (推理时)",
+        "opencv / pillow / numpy",
+        "dotnet 8 (监督哨兵)",
+        "可选: edge-tts 无关, ocr 引擎"
+      ],
+      "not_for": [
+        "非篮球视频的身份结论",
+        "把模型分数当校准概率",
+        "无真人抽检的身份确证"
+      ],
+      "evidence_policy": "unknown 优先；身份证据分级 human_confirmed / ai_confirmed_spot_checked / provisional / unknown。"
+    }
+  ]
+}
