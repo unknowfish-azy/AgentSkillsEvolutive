@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 运行产物（技能产物一律写独立工作目录，不入库）
+runs/
+outputs/
+.work/
+final/
+raw/
+voice/
+cards/
+
+# 大文件
+*.mp4
+*.webm
+*.pt
+*.safetensors
+*.ckpt
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
