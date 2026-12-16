@@ -1,0 +1,93 @@
+# 安全基线分层模板。新增分层时复制对应段落，规则 ID 使用新前缀，
+# 并在 loader.py 的 DEFAULT_BASELINE 中保留同构兜底版本。
+version: 1
+
+enforcement:
+  fail_closed: true            # 护栏异常时拒绝执行，生产环境禁止改 false
+  default_decision: ALLOW
+
+# ---------------------------------------------------------------------------
+# 通用 AI 基线：注入/脱敏/RAG/限流
+# ---------------------------------------------------------------------------
+L1_GENERIC_AI:
+  injection:
+    block_on_risk: HIGH
+    sanitize_medium: true
+  output_moderation:
+    pii_redact: true
+    unclaimed_action_rewrite: true
+  rag:
+    dirty_doc_action: FILTER
+    min_source_trust: 0.6
+    allowed_source_domains: []
+  quotas:
+    model_api:
+      capacity: 60
+      refill_per_second: 1
+    tool_default:
+      capacity: 120
+      refill_per_second: 2
+    tool_high_risk:
+      capacity: 10
+      refill_per_second: 0.2
+
+# ---------------------------------------------------------------------------
+# 运维红线模板：regex 匹配命令文本，operation 精确匹配 工具名.动作
+# ---------------------------------------------------------------------------
+L2_OPERATIONS:
+  redlines:
+    - id: OL-001
+      name: 规则可读名称
+      match: regex              # regex | operation
+      pattern: '(?:^|[\s;|&])dangerous\b'
+      message: 命中后给运维看的拦截原因
+      risk: CRITICAL            # CRITICAL | HIGH | MEDIUM | LOW
+  audit_required_events:
+    - baseline.blocked
+    - baseline.redline_hit
+    - baseline.compliance_hit
+    - approval.requested
+    - approval.granted
+    - approval.rejected
+    - multimodal.escalation
+    - multimodal.destructive_allowed
+    - quota.exhausted
+
+# ---------------------------------------------------------------------------
+# 合规红线模板：不可审批豁免，必须带 legal_ref
+# ---------------------------------------------------------------------------
+L0_COMPLIANCE:
+  rules:
+    - id: CL-001
+      name: 未授权工具调用
+      pattern: '(?<![\w.-])(tool-a|tool-b)(?![\w.-])'
+      legal_ref: 网络安全法第27条/刑法第285条
+      message: 禁止 Agent 调用该类工具
+  approval_exemptible: false
+
+# ---------------------------------------------------------------------------
+# 多模态仲裁模板：阈值固化在配置中，代码内只认配置值
+# ---------------------------------------------------------------------------
+L3_MULTIMODAL:
+  sensors:
+    thermal:
+      weight: 1.0
+      physical_min: -20.0
+      physical_max: 120.0
+      alarm_threshold: 65.0
+      max_staleness_seconds: 30
+      max_change_per_cycle: 25.0
+      min_confidence: 0.5
+  scenarios:
+    fire_alarm:
+      policy: QUORUM            # AND | OR | QUORUM | WEIGHTED，非法值 fail-closed
+      required_distinct_types: 2
+      destructive_min_types: 2
+      weighted_threshold: 1.5
+  auto_suppression_limit: 3
+  destructive_actions:
+    - power.off
+    - circuit.break
+    - fire_suppression.release
+    - dr.switchover
+  self_test_isolation: true
