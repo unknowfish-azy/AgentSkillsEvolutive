@@ -7,6 +7,14 @@
 
 ---
 
+## [1.0.1] — 2026-12-16
+
+### Fixed
+
+- 修正断点档数笔误：摘要卡 README 与 `skill.json` 的 `capabilities` 原写「4 档断点」，实际规范为 5 档（1440 / 1280 / 900 / 768 / 390），与 `SKILL.md`、`layout-spec.md` 对齐。
+
+---
+
 ## [1.0.0] — 2026-12-16
 
 首版。从 `unknowfish-azy/yinling_medical` 的前端实现提取**方法**（而非配色），
