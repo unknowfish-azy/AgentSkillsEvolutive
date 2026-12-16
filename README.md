@@ -83,7 +83,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 | 38 | `rea-reverse-mode` | REA 逆向模式（复刻用户 DSH 中的同名模式）。当用户提到 REA、逆向模式、逆向工程、Reverse Engineer Anything、Ghidra、.NET/APK/Android/WASM/JS 二进制分… | authorized-binary-target | reverse-engineering-workflow | `skill/rea-reverse-mode` | `SKILL.md` | v0.1.0 · beta |
 | 39 | `nba-player-evidence` | Use when extracting NBA player tracks, jersey OCR, appearance cues and conservative presence evidence from l… | match-video, pose17-json, labelme-json | evidence.jsonl, review-queue | `skill/nba-player-evidence` | `run_cv_tools.py` | v0.1.0 · beta |
 | 40 | `web-auth-admin-kit` | Web 项目的账号体系与管理员后台参考实现：注册/登录/刷新令牌轮换/密码找回/三级角色/三层防爆破/封禁申诉/审计/Flyway 迁移，每条能力配验收标准。 | java, kotlin, sql, typescript, vue, yaml | java, sql, typescript, vue, yaml, markdown | `skill/web-auth-admin-kit` | `SKILL.md` | v1.0.0 · reference |
-| 41 | `frontend-design-system` | 可直接落地的前端设计系统与交付规范：三层设计令牌、PC/移动双端、液态玻璃主题、三档动效、无障碍与视觉回归门禁、Docker/Nginx/K8s 部署。 | vue, typescript, javascript, css, scss, html, yaml | css, vue, typescript, yaml, dockerfile, nginx, markdown | `skill/frontend-design-system` | `SKILL.md` | v1.0.0 · reference |
+| 41 | `frontend-design-system` | 可直接落地的前端设计系统与交付规范：三层设计令牌、PC/移动双端、液态玻璃主题、三档动效、无障碍与视觉回归门禁、Docker/Nginx/K8s 部署。 | vue, typescript, javascript, css, scss, html, yaml | css, vue, typescript, yaml, dockerfile, nginx, markdown | `skill/frontend-design-system` | `SKILL.md` | v1.0.1 · reference |
 
 > 每个技能的详细摘要卡在 `skills/<name>/README.md`，机器可读字段在 `skills/<name>/skill.json`。
 > 完整来源清单与扫描口径见 [`docs/INVENTORY.md`](docs/INVENTORY.md)。
@@ -227,7 +227,7 @@ skills/<name>/
 | `skill/rea-reverse-mode` | rea-reverse-mode | authorized-binary-target | v0.1.0 · beta |
 | `skill/nba-player-evidence` | nba-player-evidence | match-video, pose17-json | v0.1.0 · beta |
 | `skill/web-auth-admin-kit` | web-auth-admin-kit | java, kotlin, sql, typescript, vue, yaml | v1.0.0 · reference |
-| `skill/frontend-design-system` | frontend-design-system | vue, typescript, css, html, yaml | v1.0.0 · reference |
+| `skill/frontend-design-system` | frontend-design-system | vue, typescript, css, html, yaml | v1.0.1 · reference |
 
 进化规则（详见 `docs/EVOLUTION.md`）：
 
@@ -321,6 +321,7 @@ python skills/<name>/scripts/audit_*.py --root <你的项目> --strict
 
 | 日期 | 版本 | 变更 |
 | --- | --- | --- |
+| 2026-12-16 | 1.1.1 | 同步 `frontend-design-system` v1.0.1（修正断点档数笔误 4 档 → 5 档），目录表与 `skills.json` 版本对齐。 |
 | 2026-12-16 | 1.1.0 | 新增 `web-auth-admin-kit` v1.0.0、`frontend-design-system` v1.0.0 两条 Web 参考实现技能，同步目录表、决策表、分支表与 `skills.json`。 |
 | 2026-12-16 | 1.0.0 | 建立目录与契约；登记 39 个技能；新增 37 条技能分支；补充 AGI 进化理念与本地资产清单。 |
 | 2026-12-16 | 0.2.0 | 既有技能 `demo-video-director` v1.0.0、`nba-cv-pipeline` v1.1.0 稳定入库。 |

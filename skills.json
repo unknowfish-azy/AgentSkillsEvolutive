@@ -1117,7 +1117,7 @@
     },
     {
       "name": "frontend-design-system",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "reference",
       "branch": "skill/frontend-design-system",
       "path": "skills/frontend-design-system",
