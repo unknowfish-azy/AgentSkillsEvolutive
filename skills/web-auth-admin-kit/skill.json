@@ -1,0 +1,81 @@
+{
+  "name": "web-auth-admin-kit",
+  "version": "1.0.0",
+  "branch": "skill/web-auth-admin-kit",
+  "title": "Web 账号体系与管理员后台参考实现",
+  "summary": "邮箱注册/验证码、登录与刷新令牌轮换、密码找回、三级角色与 @PreAuthorize 鉴权、三层防爆破与限流、封禁禁言申诉、管理操作审计、Flyway 迁移与分页查询。每条能力配验收标准，并附 14 项静态审计脚本。",
+  "source_repo": "https://github.com/unknowfish-azy/Familyspace_Tongmeng",
+  "license": "MIT",
+  "entrypoint": "SKILL.md",
+  "audit_entrypoint": "scripts/audit_auth.py",
+  "stack": [
+    "Spring Boot 3.x/4",
+    "Spring Security 6",
+    "Spring Data JPA",
+    "Flyway",
+    "MySQL 8 / PostgreSQL",
+    "Vue 3",
+    "TypeScript",
+    "Pinia"
+  ],
+  "input_formats": [
+    "java",
+    "kotlin",
+    "sql",
+    "typescript",
+    "vue",
+    "yaml"
+  ],
+  "output_formats": [
+    "java",
+    "sql",
+    "typescript",
+    "vue",
+    "yaml",
+    "markdown"
+  ],
+  "requires": [
+    "JDK 17+",
+    "Maven 3.9+",
+    "MySQL 8.0+ 或 PostgreSQL 14+",
+    "Python 3.9+（仅运行 audit_auth.py 需要）"
+  ],
+  "selection_hint": "当任务涉及「用户注册 / 用户登录 / 管理员管理账号 / 权限角色 / 封禁申诉 / 操作审计 / 令牌刷新」时优先调入。不适用于纯静态站点、无账号体系的内容站、第三方登录直连场景。",
+  "capabilities": [
+    "邮箱注册与验证码三维限流",
+    "登录与 refresh 一次性轮换",
+    "refresh 重放检测与全家吊销",
+    "密码找回（一次性哈希 token）",
+    "三级角色与方法级鉴权",
+    "三层登录防爆破（账号/IP/设备）",
+    "封禁、解封、禁言",
+    "管理员指派与撤销",
+    "封禁申诉状态机",
+    "管理操作审计与敏感字段脱敏",
+    "Flyway 版本化迁移",
+    "分页查询与 size 上限",
+    "前端 401 单次飞行刷新",
+    "14 项静态安全审计"
+  ],
+  "verification": {
+    "command": "python scripts/audit_auth.py --root <your-backend> --strict",
+    "baseline": "通过 12 · 待补 0 · 缺失 0 · 不适用 2",
+    "tests": "tests/AuthFlowTest.java（8 条回归）",
+    "ci": ".github/workflows/auth-ci.yml（五道门禁）"
+  },
+  "references": [
+    "references/gap-analysis.md",
+    "references/api-contract.md",
+    "references/schema.md",
+    "references/security-checklist.md"
+  ],
+  "gaps_addressed": 14,
+  "gaps_in_scope": 12,
+  "gaps_out_of_scope": [
+    "AI/Bot 行为规则（业务策略）",
+    "狼人杀文字版（具体玩法）"
+  ],
+  "changelog": "CHANGELOG.md",
+  "maturity": "reference",
+  "updated_at": "2026-12-16"
+}

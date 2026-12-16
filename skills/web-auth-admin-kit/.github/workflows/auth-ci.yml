@@ -1,0 +1,88 @@
+# 认证模块 CI：迁移校验 → 编译 → 测试 → 静态审计
+#
+# 四道门禁，任何一道红就阻断合并。
+# 关键设计：audit_auth.py 用 --strict，14 条里出现 FAIL 直接失败。
+name: auth-ci
+
+on:
+  push:
+    branches: [main, "skill/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: auth_admin_test
+          MYSQL_USER: app_user
+          MYSQL_PASSWORD: app_pass
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ---------- 门禁 1：迁移脚本checksum 没漂移 ----------
+      - name: Flyway validate
+        run: mvn -B -q flyway:validate
+        env:
+          FLYWAY_URL: jdbc:mysql://127.0.0.1:3306/auth_admin_test
+          FLYWAY_USER: app_user
+          FLYWAY_PASSWORD: app_pass
+
+      # ---------- 门禁 2：迁移能真正跑起来 ----------
+      - name: Flyway migrate
+        run: mvn -B -q flyway:migrate
+        env:
+          FLYWAY_URL: jdbc:mysql://127.0.0.1:3306/auth_admin_test
+          FLYWAY_USER: app_user
+          FLYWAY_PASSWORD: app_pass
+
+      # ---------- 门禁 3：编译 + 集成测试 ----------
+      - name: Test
+        run: mvn -B test
+        env:
+          SPRING_DATASOURCE_URL: jdbc:mysql://127.0.0.1:3306/auth_admin_test
+          SPRING_DATASOURCE_USERNAME: app_user
+          SPRING_DATASOURCE_PASSWORD: app_pass
+          JWT_SECRET: ci-only-secret-please-change-32-bytes-min
+          ADMIN_EMAIL: admin@test.local
+          ADMIN_PASSWORD: CiOnly!Passw0rd
+
+      # ---------- 门禁 4：14 条不足静态审计 ----------
+      - name: Auth static audit
+        run: python skills/web-auth-admin-kit/scripts/audit_auth.py --root . --strict
+
+      # ---------- 门禁 5：依赖漏洞 ----------
+      - name: Dependency audit
+        run: mvn -B -q org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7
+        continue-on-error: true   # 首次跑需要下载 NVD 数据，先告警不阻断
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: target/dependency-check-report.html
+          if-no-files-found: ignore
