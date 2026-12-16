@@ -1,0 +1,25 @@
+{
+  "name": "ue-anim-psa-to-gltf",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/ue-anim-psa-to-gltf",
+  "domain": "game/asset",
+  "one_liner": "把 CUE4Parse 导出的 ActorX .psa 动画缝进 .glb 网格，产出可直接在引擎/Blender/three.js 里播放的带动画 glTF。当手上有 UE pak 导出的 .glb（无动画）+ .…",
+  "input_formats": [
+    "glb-mesh",
+    "psa/ueanim"
+  ],
+  "output_formats": [
+    "animated-glb"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "见分支内 SKILL.md 的依赖章节"
+  ],
+  "not_for": [
+    "骨骼命名完全不匹配的资产",
+    "无 PSA 源文件"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "provenance": "WorkBuddy 用户技能库"
+}

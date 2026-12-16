@@ -1,0 +1,24 @@
+{
+  "name": "video-scout",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/video-scout",
+  "domain": "intel/harvest",
+  "one_liner": "视频情报员。采集 B站、抖音、小红书、YouTube 等平台的公开视频/笔记元数据（标题、作者、时长、播放量、发布时间、简介、标签、链接），整理成 Markdown 主题清单，用于作品调研与思路借鉴。当用户要「看某题…",
+  "input_formats": [
+    "public-video-metadata"
+  ],
+  "output_formats": [
+    "markdown-topic-list"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "见分支内 SKILL.md 的依赖章节"
+  ],
+  "not_for": [
+    "下载版权视频",
+    "绕登录抓私有内容"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "provenance": "WorkBuddy 用户技能库"
+}

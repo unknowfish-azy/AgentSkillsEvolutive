@@ -1,7 +1,7 @@
 {
   "schema": "agentskills.catalog/1.0",
   "name": "AgentSkillsEvolutive",
-  "description": "持续进化的 Agent Skills 仓库：主干放目录与契约，每个技能在自己的分支上迭代叠加。",
+  "description": "持续进化的 Agent Skills 仓库：主干放目录与契约，每个技能在自己的分支上迭代叠加，走向 AGI。",
   "updated": "2026-12-16",
   "reading_order": [
     "README.md",
@@ -108,6 +108,954 @@
         "无真人抽检的身份确证"
       ],
       "evidence_policy": "unknown 优先；身份证据分级 human_confirmed / ai_confirmed_spot_checked / provisional / unknown。"
+    },
+    {
+      "name": "agent-skill-publish-github",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/agent-skill-publish-github",
+      "path": "skills/agent-skill-publish-github",
+      "one_liner": "把本地建好的 Agent Skill / WorkBuddy 技能发布到 GitHub 仓库时使用本技能。产出命名唯一性核验、README.md 仓库说明（12 章结构）、LICENSE 分层、SemVer 版本规范…",
+      "domain": "dev/release",
+      "input_formats": [
+        "skill-directory",
+        "SKILL.md",
+        "local-docs"
+      ],
+      "output_formats": [
+        "repo README",
+        "skill.json",
+        "LICENSE",
+        "zip package"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "未做唯一性核验就发布",
+        "发布后随意改 frontmatter name"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "apkseep",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/apkseep",
+      "path": "skills/apkseep",
+      "one_liner": "Android APK/AAB/DEX/SO 逆向工程、客户端鉴权脆弱性走查（CWE-602）、DEX/SO 底层二进制微创补丁、动态 Frida/RPC 探测插桩、脱壳/Java2C/VMP 差分分析及重打包签名的…",
+      "domain": "security/reverse",
+      "input_formats": [
+        "apk/aab",
+        "dex/so",
+        "frida-script"
+      ],
+      "output_formats": [
+        "recon-report",
+        "patch-plan",
+        "repackaged-apk",
+        "evidence-log"
+      ],
+      "entrypoint": "scripts/",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无书面授权的第三方应用",
+        "生产环境破坏性测试"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "browser-mcp-playwright-setup",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/browser-mcp-playwright-setup",
+      "path": "skills/browser-mcp-playwright-setup",
+      "one_liner": "在 Windows 上接入并实测 Playwright 浏览器 MCP 的完整流程：写入 mcp.json、预下载 Chromium、用官方 MCP SDK 验证 stdio/HTTP 双通道。适用于「让 AI 驱动…",
+      "domain": "dev/browser",
+      "input_formats": [
+        "mcp.json",
+        "playwright"
+      ],
+      "output_formats": [
+        "MCP 通道",
+        "连通性验证报告"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "手搓 stdio framing",
+        "不验证就直接交付"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "browser-scout",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/browser-scout",
+      "path": "skills/browser-scout",
+      "one_liner": "浏览器采集员。用 Playwright MCP 驱动真实浏览器，采集任意站点的公开页面，尤其是需要登录态、强 JS 渲染、分页交互、站内搜索、网盘资源索引站、以及 API 拿不到的页面，整理成 Markdown。当其…",
+      "domain": "intel/harvest",
+      "input_formats": [
+        "public-page",
+        "login-state-session",
+        "paged-list"
+      ],
+      "output_formats": [
+        "markdown-notes",
+        "source-links"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "绕过风控/付费墙",
+        "下载版权内容"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "chinese-fulltext-zero-results",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/chinese-fulltext-zero-results",
+      "path": "skills/chinese-fulltext-zero-results",
+      "one_liner": "中文全文检索「整句查不到、拆开词就能查到」的定位与修复。当 MySQL FULLTEXT / SQLite FTS5 检索出现中文整句零结果、或评测里「用户原样整句」口径远低于「人工空格分词」口径时使用。核心结论是索…",
+      "domain": "data/search",
+      "input_formats": [
+        "fts5-index",
+        "fulltext-query",
+        "mysql-fulltext"
+      ],
+      "output_formats": [
+        "diagnosis",
+        "index/query fix"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "盲目引入 jieba/IK 分词器",
+        "把零结果当成无数据"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "client-license-validation-bypass",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/client-license-validation-bypass",
+      "path": "skills/client-license-validation-bypass",
+      "one_liner": "Authorized-testing playbook for defeating client-side license / activation / card-key validation across runt…",
+      "domain": "security/reverse",
+      "input_formats": [
+        "client-licensed-binary",
+        "license-check-flow"
+      ],
+      "output_formats": [
+        "weakness-map",
+        "authorized-test-report"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无授权绕过商业授权",
+        "用于盗版分发"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "community-scout",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/community-scout",
+      "path": "skills/community-scout",
+      "one_liner": "社区侦察员。采集 CSDN、掘金、思否、博客园、知乎、开源中国、V2EX、InfoQ、51CTO 等程序员社区的公开文章，整理成带来源与摘要的 Markdown 主题情报。当用户要「看某技术栈大家怎么写」「搜 CSD…",
+      "domain": "intel/harvest",
+      "input_formats": [
+        "public-community-article",
+        "topic-query"
+      ],
+      "output_formats": [
+        "markdown-digest",
+        "source-links"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "绕登录抓取",
+        "全文镜像社区文章"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "cue4parse-acl-natives-mingw",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/cue4parse-acl-natives-mingw",
+      "path": "skills/cue4parse-acl-natives-mingw",
+      "one_liner": "在 Windows 无 MSVC/无 VS 环境下，让 CUE4Parse 能解压 UE 的 ACL 压缩动画（AnimSequence），即编译 CUE4Parse-Natives.dll。当导出 UE pak 时…",
+      "domain": "security/reverse",
+      "input_formats": [
+        "UE-pak",
+        "ACL-compressed-anim",
+        "MinGW"
+      ],
+      "output_formats": [
+        "CUE4Parse-Natives.dll",
+        "exported-anim"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "非 UE 资源",
+        "无 MinGW 环境下照抄命令"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "htlb-console-frontend-verify",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/htlb-console-frontend-verify",
+      "path": "skills/htlb-console-frontend-verify",
+      "one_liner": "htlb-console-frontend-verify",
+      "domain": "dev/browser",
+      "input_formats": [
+        "vite-console",
+        "playwright",
+        "screenshot"
+      ],
+      "output_formats": [
+        "verification-report",
+        "screenshots"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "纯后端接口测试",
+        "无头环境不校验服务新鲜度"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "ida-reverse",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/ida-reverse",
+      "path": "skills/ida-reverse",
+      "one_liner": "当用户要求“使用IDA Pro进行逆向分析”、分析指定可执行文件/库、反编译函数或通过 IDA Pro 分析目标时触发此技能。能够全自动唤醒 IDA Pro、加载分析目标二进制、静默等待自动分析完成，并通过 MCP …",
+      "domain": "security/reverse",
+      "input_formats": [
+        "executable",
+        "library",
+        "IDA-Pro"
+      ],
+      "output_formats": [
+        "decompiled-function",
+        "xref-report"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "只读文本文件的浅层分析",
+        "无 IDA 环境"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "intel-harvest-boss",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/intel-harvest-boss",
+      "path": "skills/intel-harvest-boss",
+      "one_liner": "公开技术情报采集工头。当用户要「找/调研/爬取/借鉴开源项目、技术社区文章、视频作品、网盘资源」并整理成 Markdown 知识库时使用。负责需求澄清、把任务派给专精员工（开源猎手 oss-hunter、社区侦察员 …",
+      "domain": "intel/harvest",
+      "input_formats": [
+        "harvest-request",
+        "multi-source"
+      ],
+      "output_formats": [
+        "dedup-markdown-intel-base"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "越权采集",
+        "绕过登录与风控"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "life-scene-cv-advisor",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/life-scene-cv-advisor",
+      "path": "skills/life-scene-cv-advisor",
+      "one_liner": "视觉循证生活顾问：用户上传照片/截图（厨房、药箱、工位、出租屋、合同借条、聊天记录、街景、家人照片等）并问\"有什么要注意的/这样行不行\"时使用本技能。用多模态视觉分析识别图中场景要素，映射到《高性价比人生指南》765…",
+      "domain": "life/cv",
+      "input_formats": [
+        "scene-photo",
+        "screenshot"
+      ],
+      "output_formats": [
+        "evidence-ranked-action-list"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "医疗诊断替代",
+        "无出处的经验之谈"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "opensource-dataset-harvest",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/opensource-dataset-harvest",
+      "path": "skills/opensource-dataset-harvest",
+      "one_liner": "抓取 GitHub 公开开源仓库作为数据集并归一化、实跑校验时使用。适用于「把某几个开源项目的数据集爬下来」「给 AI 应用准备知识库/题库/常量表」「二次创新开源项目需要先把数据资产落地」，也适用于「爬大厂/腾讯系…",
+      "domain": "intel/harvest",
+      "input_formats": [
+        "github-repo-list"
+      ],
+      "output_formats": [
+        "raw/normalized-json",
+        "MANIFEST"
+      ],
+      "entrypoint": "scripts/",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "版权内容全文镜像",
+        "绕过平台限流"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "oss-hunter",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/oss-hunter",
+      "path": "skills/oss-hunter",
+      "one_liner": "开源猎手。抓取 GitHub / Gitee / GitLab 公开开源仓库，做技术选型与架构借鉴，产出带来源与协议的 Markdown 项目卡。当用户要「找某方向的开源项目」「调研某领域有哪些开源实现」「借鉴某个开…",
+      "domain": "intel/harvest",
+      "input_formats": [
+        "github/gitee/gitlab-repo"
+      ],
+      "output_formats": [
+        "project-card",
+        "license-note"
+      ],
+      "entrypoint": "scripts/gh_harvest.py",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "忽略许可证直接复用代码",
+        "把 star 数当质量结论"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "pcl2-custom-version",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/pcl2-custom-version",
+      "path": "skills/pcl2-custom-version",
+      "one_liner": "把任意 Java 程序（内部 Web 平台、脚本编排器、运维面板）包装成 PCL2（我的世界启动器）版本列表里可一键启动的“游戏版本”。当需要在 PCL2 里一键拉起非 Minecraft 的 Java/多进程应用时…",
+      "domain": "dev/game",
+      "input_formats": [
+        "java-app",
+        "PCL2"
+      ],
+      "output_formats": [
+        "PCL2-custom-version"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "非 Java 程序",
+        "需要修改游戏本体的场景"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "softseep",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/softseep",
+      "path": "skills/softseep",
+      "one_liner": "【逆向工程总控入口 / Orchestrator】本 Skill 是整个工作体系的**唯一入口与总调度**。**用户只需输入大白话，softseep 自动完成两步判型**：① 平台（Windows/Android/L…",
+      "domain": "security/reverse",
+      "input_formats": [
+        "natural-language-RE-request"
+      ],
+      "output_formats": [
+        "classified-workflow",
+        "artifacts"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无授权目标",
+        "把演示当真实能力"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "toolchain-router",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/toolchain-router",
+      "path": "skills/toolchain-router",
+      "one_liner": "工具链路由器。当用户提出技术任务但没有明确指定工具时，按任务类型自动选定最合适的工具链（逆向 / 渗透 / 爬虫 / 建模 / CAD / 仿真 / 单片机 / AI 编码），避免在同类工具间反复试探。触发词：工具选…",
+      "domain": "dev/router",
+      "input_formats": [
+        "tech-task-description",
+        "unknown-tool"
+      ],
+      "output_formats": [
+        "toolchain-choice"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "已明确指定工具的任务",
+        "跨工具链混用导致误判"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "ue-anim-psa-to-gltf",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/ue-anim-psa-to-gltf",
+      "path": "skills/ue-anim-psa-to-gltf",
+      "one_liner": "把 CUE4Parse 导出的 ActorX .psa 动画缝进 .glb 网格，产出可直接在引擎/Blender/three.js 里播放的带动画 glTF。当手上有 UE pak 导出的 .glb（无动画）+ .…",
+      "domain": "game/asset",
+      "input_formats": [
+        "glb-mesh",
+        "psa/ueanim"
+      ],
+      "output_formats": [
+        "animated-glb"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "骨骼命名完全不匹配的资产",
+        "无 PSA 源文件"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "video-scout",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/video-scout",
+      "path": "skills/video-scout",
+      "one_liner": "视频情报员。采集 B站、抖音、小红书、YouTube 等平台的公开视频/笔记元数据（标题、作者、时长、播放量、发布时间、简介、标签、链接），整理成 Markdown 主题清单，用于作品调研与思路借鉴。当用户要「看某题…",
+      "domain": "intel/harvest",
+      "input_formats": [
+        "public-video-metadata"
+      ],
+      "output_formats": [
+        "markdown-topic-list"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "下载版权视频",
+        "绕登录抓私有内容"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "vite-browser-tests-in-sandbox",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/vite-browser-tests-in-sandbox",
+      "path": "skills/vite-browser-tests-in-sandbox",
+      "one_liner": "在 SmartOpsAgent（及同类 Vite 项目）沙箱环境中验证前端改动的可靠流程。当需要运行 Playwright/Edge 浏览器测试、截图验证 UI 改动、或长跑 dev server 疑似过期时使用本技…",
+      "domain": "dev/browser",
+      "input_formats": [
+        "vite-project",
+        "playwright",
+        "dev-server"
+      ],
+      "output_formats": [
+        "test-result",
+        "screenshots"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无服务器语法校验替代真实浏览器",
+        "复用过期 dev server"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "win-broken-shell-workaround",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/win-broken-shell-workaround",
+      "path": "skills/win-broken-shell-workaround",
+      "one_liner": "本机会话中 Bash 的 coreutils 缺失（dirname/head/tail/ls 全部 command not found）、PowerShell 工具返回空输出时的可靠执行方案。当 Bash 命令报 \"…",
+      "domain": "dev/env",
+      "input_formats": [
+        "broken-shell-session"
+      ],
+      "output_formats": [
+        "working-command-path"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "非本机会话环境照搬",
+        "把绕过方案当通用规范"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "windows-portable-tool-install",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/windows-portable-tool-install",
+      "path": "skills/windows-portable-tool-install",
+      "one_liner": "Install portable Windows command-line tools (e.g.",
+      "domain": "dev/env",
+      "input_formats": [
+        "official-binary-archive"
+      ],
+      "output_formats": [
+        "portable-tool-directory"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "从非官方渠道下载可执行文件",
+        "覆盖系统已安装程序"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "new-unity-project",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/new-unity-project",
+      "path": "skills/new-unity-project",
+      "one_liner": "Guides creating a new Unity project, from concept, platforms, and monetization to source control and packages.",
+      "domain": "dev/game",
+      "input_formats": [
+        "game-concept",
+        "platform-list"
+      ],
+      "output_formats": [
+        "unity-project-scaffold"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "已有 Unity 项目重构",
+        "无 Unity Hub 环境"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "pdf-converter",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/pdf-converter",
+      "path": "skills/pdf-converter",
+      "one_liner": "PDF converter powered by MinerU — convert PDF to Word, Markdown, HTML, LaTeX, or plain text.",
+      "domain": "doc/convert",
+      "input_formats": [
+        "pdf",
+        "image",
+        "office-doc"
+      ],
+      "output_formats": [
+        "docx",
+        "markdown",
+        "html",
+        "latex",
+        "txt"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "需要逐字保真的法律原件",
+        "无 OCR 的扫描件直接转写"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "reverse-engineer-anything",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/reverse-engineer-anything",
+      "path": "skills/reverse-engineer-anything",
+      "one_liner": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA.",
+      "domain": "security/reverse",
+      "input_formats": [
+        "binary",
+        "electron-app",
+        "firmware"
+      ],
+      "output_formats": [
+        "REA-evidence-report"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无授权目标",
+        "把静态推测当结论"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "unity-cli",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/unity-cli",
+      "path": "skills/unity-cli",
+      "one_liner": "Controls Unity Editors and projects from the command line, including a running Editor.",
+      "domain": "dev/game",
+      "input_formats": [
+        "unity-editor",
+        "unity-project"
+      ],
+      "output_formats": [
+        "build/test/license-ops"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "非 Unity 项目",
+        "无授权许可证操作"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "forecast-plane-scaffold",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/forecast-plane-scaffold",
+      "path": "skills/forecast-plane-scaffold",
+      "one_liner": "在 SmartOpsAgent 里脚手架一个 sentinel 组下的\"主证据面\"页面（带 canvas 主图、侧栏卡片、底部信息条、三态数据、G5 降级）。Use when 用户要求在 sentinel 或其他导航…",
+      "domain": "dev/ui",
+      "input_formats": [
+        "SmartOpsAgent-sentinel-request"
+      ],
+      "output_formats": [
+        "forecast-page-scaffold"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "纯列表页/表单页/文档页"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "security-baseline-module",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/security-baseline-module",
+      "path": "skills/security-baseline-module",
+      "one_liner": "在 SmartOpsAgent 的 agent/security_baseline 中新增安全基线分层、规则或检查器，按声明式 YAML、内置默认值深度合并、fail-closed 闸门、审计哈希链的固定骨架开发并补…",
+      "domain": "dev/security",
+      "input_formats": [
+        "baseline-requirement"
+      ],
+      "output_formats": [
+        "declarative-yaml-rules",
+        "checkers",
+        "test-matrix"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "绕过 fail-closed 闸门",
+        "跳过审计哈希链"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "virtual-ops-scene-3d",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/virtual-ops-scene-3d",
+      "path": "skills/virtual-ops-scene-3d",
+      "one_liner": "Build or extend Sentinel virtual ops 3D sandbox pages with deterministic prediction, floating badges and dri…",
+      "domain": "dev/ui",
+      "input_formats": [
+        "virtual-scene-requirement"
+      ],
+      "output_formats": [
+        "3D-ops-page",
+        "drill-report"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "纯 2D 报表页",
+        "无预测数据的静态场景"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "add-new-model",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/add-new-model",
+      "path": "skills/add-new-model",
+      "one_liner": "Guided workflow for adding a new model architecture to llama.cpp.",
+      "domain": "ml/tooling",
+      "input_formats": [
+        "HF-model-config"
+      ],
+      "output_formats": [
+        "llama.cpp-architecture-patch"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "只改权重不接架构",
+        "跳过测试"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "code-review",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/code-review",
+      "path": "skills/code-review",
+      "one_liner": "Review llama.cpp changes against project conventions and common reviewer pitfalls before a PR.",
+      "domain": "ml/tooling",
+      "input_formats": [
+        "git-diff/branch/PR"
+      ],
+      "output_formats": [
+        "review-report"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无 diff 的空评审",
+        "替代 CI 门禁"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "slice-model",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/slice-model",
+      "path": "skills/slice-model",
+      "one_liner": "Build a small test \"slice\" of a HF model (fewer layers/experts) by downloading only the needed tensors via H…",
+      "domain": "ml/tooling",
+      "input_formats": [
+        "HF-model-repo"
+      ],
+      "output_formats": [
+        "small-sliced-model"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "需要完整模型推理",
+        "低权限无 Range 请求"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "update-fusion-table",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/update-fusion-table",
+      "path": "skills/update-fusion-table",
+      "one_liner": "Regenerate a per-device test-fusion baseline (tests/fusion/MTL.csv, ...) after fusion patterns or the dummy-…",
+      "domain": "ml/tooling",
+      "input_formats": [
+        "fusion-patterns",
+        "dummy-model-set"
+      ],
+      "output_formats": [
+        "regenerated-MTL.csv"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无测试基线变更却强行重生成",
+        "手工改 CSV 冒充实测"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "life-decision-guide",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/life-decision-guide",
+      "path": "skills/life-decision-guide",
+      "one_liner": "用《高性价比人生指南》(github.com/eternity4719/HowToLiveBetter) 的正文回答具体的人生决策：该不该做、值不值、怎么选、出事了先做什么、能领哪笔钱、这么干犯不犯法。先把相关条目查…",
+      "domain": "life/decision",
+      "input_formats": [
+        "decision-question"
+      ],
+      "output_formats": [
+        "evidence-ranked-answer",
+        "section-citations"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "替代法律/医疗专业意见",
+        "无出处的经验判断"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "ai-pi-mode",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/ai-pi-mode",
+      "path": "skills/ai-pi-mode",
+      "one_liner": "AI-PI v1.0 自定义模式（复刻用户 DSH 中的同名模式）。当用户提到 AI-PI、AI-PI v1.0、提示词注入研究、授权边界、五类授权、确定性槽位、占位符方法论、降级处理等技交类与授权研究场景时使用本技…",
+      "domain": "security/prompt",
+      "input_formats": [
+        "prompt-research-topic",
+        "authorization-scope"
+      ],
+      "output_formats": [
+        "authorized-research-note"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "非授权攻击",
+        "把研究提示词投放到真实系统"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "rea-reverse-mode",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/rea-reverse-mode",
+      "path": "skills/rea-reverse-mode",
+      "one_liner": "REA 逆向模式（复刻用户 DSH 中的同名模式）。当用户提到 REA、逆向模式、逆向工程、Reverse Engineer Anything、Ghidra、.NET/APK/Android/WASM/JS 二进制分…",
+      "domain": "security/reverse",
+      "input_formats": [
+        "authorized-binary-target"
+      ],
+      "output_formats": [
+        "reverse-engineering-workflow"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "无授权目标",
+        "商业软件盗版用途"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "nba-player-evidence",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/nba-player-evidence",
+      "path": "skills/nba-player-evidence",
+      "one_liner": "Use when extracting NBA player tracks, jersey OCR, appearance cues and conservative presence evidence from l…",
+      "domain": "cv/evidence",
+      "input_formats": [
+        "match-video",
+        "pose17-json",
+        "labelme-json"
+      ],
+      "output_formats": [
+        "evidence.jsonl",
+        "review-queue"
+      ],
+      "entrypoint": "run_cv_tools.py",
+      "requires": [
+        "见分支内 SKILL.md 的依赖章节"
+      ],
+      "not_for": [
+        "非篮球视频身份结论",
+        "把分数当校准概率"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
     }
   ]
 }

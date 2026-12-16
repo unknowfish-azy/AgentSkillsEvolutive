@@ -10,10 +10,13 @@
 main                        目录 + 契约 + 各技能摘要卡（稳定快照的元数据）
 ├── skill/demo-video-director   视频剪辑技能的全部代码与文档
 ├── skill/nba-cv-pipeline       NBA CV 综合技能的全部代码与文档
+├── skill/<37 个新增技能>        2026-12-16 从本地资产批量登记（完整分支清单见主 README）
 └── skill/<new-skill>           新技能从 main 切出
 ```
 
-- 一个技能 = 一条长期分支，分支名固定为 `skill/<name>`。
+- 一个技能 = 一条长期分支，分支名固定为 `skill/<name>`。当前共 39 条技能分支。
+- 批量入库的技能初始版本为 `v0.1.0`、`status: beta`；跑通真实任务并补齐自检后再升 `stable`。
+- 每个新增分支必须带 `references/PROVENANCE.md`，写清来源、脱敏方式与第三方数据处理口径。
 - 技能之间**不共享代码目录**，需要复用就复制并在 `references/PROVENANCE.md` 写清来源与改动。
 - 主干不直接放可执行实验代码；主干出现脚本，说明这个技能该独立成分支了。
 

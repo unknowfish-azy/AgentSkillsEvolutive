@@ -1,0 +1,27 @@
+{
+  "name": "chinese-fulltext-zero-results",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/chinese-fulltext-zero-results",
+  "domain": "data/search",
+  "one_liner": "中文全文检索「整句查不到、拆开词就能查到」的定位与修复。当 MySQL FULLTEXT / SQLite FTS5 检索出现中文整句零结果、或评测里「用户原样整句」口径远低于「人工空格分词」口径时使用。核心结论是索…",
+  "input_formats": [
+    "fts5-index",
+    "fulltext-query",
+    "mysql-fulltext"
+  ],
+  "output_formats": [
+    "diagnosis",
+    "index/query fix"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "见分支内 SKILL.md 的依赖章节"
+  ],
+  "not_for": [
+    "盲目引入 jieba/IK 分词器",
+    "把零结果当成无数据"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "provenance": "WorkBuddy 用户技能库"
+}

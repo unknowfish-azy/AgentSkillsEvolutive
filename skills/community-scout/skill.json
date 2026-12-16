@@ -1,0 +1,26 @@
+{
+  "name": "community-scout",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/community-scout",
+  "domain": "intel/harvest",
+  "one_liner": "社区侦察员。采集 CSDN、掘金、思否、博客园、知乎、开源中国、V2EX、InfoQ、51CTO 等程序员社区的公开文章，整理成带来源与摘要的 Markdown 主题情报。当用户要「看某技术栈大家怎么写」「搜 CSD…",
+  "input_formats": [
+    "public-community-article",
+    "topic-query"
+  ],
+  "output_formats": [
+    "markdown-digest",
+    "source-links"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "见分支内 SKILL.md 的依赖章节"
+  ],
+  "not_for": [
+    "绕登录抓取",
+    "全文镜像社区文章"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "provenance": "WorkBuddy 用户技能库"
+}
