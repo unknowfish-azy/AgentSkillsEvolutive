@@ -16,8 +16,8 @@ NBA 比赛视频的证据链，四个模块串成一条线：
 
 | 模块 | 来源仓库 | 干什么 | 入口 |
 | --- | --- | --- | --- |
-| ① 视觉证据 | `NBAcv-py-tools` | 骨骼 pose17 规范化与速度门禁、球衣号码 OCR、外观候选、身份证据分级、在场状态 | `scripts/run_cv_tools.py`、`scripts/video_identity_pipeline.py` |
-| ② 数据审计 | `NBAcv-supersion-sentry` | 轨迹质量、球场几何过滤、投篮事件状态机、名单/赛程哨兵 | `scripts/nba_data_guard.py`、`scripts/basketball_track_guard.py`、`scripts/shot_event_fsm.py` |
+| ① 视觉证据 | `NBAcv-py-tools` | 骨骼 pose17 规范化与速度门禁、球衣号码 OCR、外观候选、身份证据分级、在场状态 | `run_cv_tools.py`、`video_identity_pipeline.py` |
+| ② 数据审计 | `NBAcv-supersion-sentry` | 轨迹质量、球场几何过滤、投篮事件状态机、名单/赛程哨兵 | `nba_data_guard.py`、`basketball_track_guard.py`、`shot_event_fsm.py` |
 | ③ 训练派发 | `NBA-ASSIST` | 本地 / 4090 / AWS Batch / SageMaker 提交训练脚本，任务状态与产物下载 | `modules/nba-assist/` |
 | ④ 训练监督 | `NBAcv-supersion-sentry` | 训练程序每输出一行，第二个视觉模型独立审查，产出报告与可疑证据 | `modules/sentry/` |
 
@@ -45,10 +45,10 @@ NBA 比赛视频的证据链，四个模块串成一条线：
 
 ```bash
 # 骨骼规范化 + 门禁
-python scripts/run_cv_tools.py skeleton <input> <output.json> --format auto --fps 2.5 --max-speed 900 --max-gap 2
+python run_cv_tools.py skeleton <input> <output.json> --format auto --fps 2.5 --max-speed 900 --max-gap 2
 
 # 视频身份证据
-python scripts/video_identity_pipeline.py --video game.mp4 --model players.pt --out runs/game01 --fps 5 --ocr
+python video_identity_pipeline.py --video game.mp4 --model players.pt --out runs/game01 --fps 5 --ocr
 
 # 训练派发
 python -m nba_assist.portable train --game-id experiment-001 --script workspace/train.py \

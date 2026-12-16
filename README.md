@@ -14,7 +14,7 @@
 | 2 | 读 `skills.json` 取机器可读元数据 | `skills.json` |
 | 3 | 按输入格式选定一个技能 | 见下方决策表 |
 | 4 | 切到该技能分支，读它的 `SKILL.md` | `skill/<name>` 分支 |
-| 5 | 按 `SKILL.md` 的命令执行，按契约交付 | 分支内 `scripts/`、`references/` |
+| 5 | 按 `SKILL.md` 的命令执行，按契约交付 | 分支内 `scripts/` 或根目录、`references/` |
 
 一句话：**主干给目录，分支给工具，`SKILL.md` 给做法。**
 
@@ -25,7 +25,7 @@
 | # | 技能 | 一句话作用 | 吃进去 | 吐出来 | 分支 | 入口 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `demo-video-director` | 把真实页面录屏剪成带红框箭头、鼠标轨迹、点击环、章节卡、配音与烧录字幕的展示片 | `storyboard.json` + 录屏 webm / 静帧 + 旁白 | 1920x1080 / 30fps MP4 + `render-report.json` | `skill/demo-video-director` | `scripts/composite.py` | v1.0.0 稳定 |
-| 2 | `nba-cv-pipeline` | NBA 比赛视频的证据链：骨骼/身份/在场证据 → 数据审计 → 训练派发 → 训练监督哨兵 | 比赛视频 / 标注 JSON / 训练脚本 | `evidence.jsonl`、`trajectories.json`、`presence.jsonl`、训练任务、监督报告 | `skill/nba-cv-pipeline` | `scripts/run_cv_tools.py` | v1.1.0 稳定 |
+| 2 | `nba-cv-pipeline` | NBA 比赛视频的证据链：骨骼/身份/在场证据 → 数据审计 → 训练派发 → 训练监督哨兵 | 比赛视频 / 标注 JSON / 训练脚本 | `evidence.jsonl`、`trajectories.json`、`presence.jsonl`、训练任务、监督报告 | `skill/nba-cv-pipeline` | `run_cv_tools.py` | v1.1.0 稳定 |
 
 > 每个技能的详细摘要卡在 `skills/<name>/README.md`，机器可读字段在 `skills/<name>/skill.json`。
 
@@ -65,16 +65,18 @@ AgentSkillsEvolutive/
         └── skill.json
 ```
 
-技能分支内部结构（每个分支一致）：
+技能分支内部结构（以各分支 `SKILL.md` 为准；脚本放 `scripts/` 或根目录均可）：
 
 ```text
 skills/<name>/
 ├── SKILL.md            # 做法：什么时候用、命令、参数、坑
 ├── README.md           # 这个技能是什么、能力边界、进化记录
-├── scripts/            # 可执行脚本（唯一入口）
+├── CHANGELOG.md        # 版本与迁移
+├── scripts/ 或 *.py    # 可执行脚本（入口见 SKILL.md）
 ├── references/         # 背景文档、案例拆解、规范
 ├── assets/             # 模板、示例输入
 ├── data/               # 训练数据清单与可公开样本（大文件只留指针）
+├── modules/            # 子模块（如训练服务、C# 组件）
 └── tests/              # 自检（有则写）
 ```
 
@@ -103,7 +105,7 @@ skills/<name>/
 ## 新增一个技能
 
 1. 在 `skills/<name>/` 放 `README.md` 与 `skill.json`（字段照抄现有两个）。
-2. 开分支 `skill/<name>`，放 `SKILL.md` + `scripts/` + `references/`。
+2. 开分支 `skill/<name>`，放 `SKILL.md` + 脚本 + `references/`。
 3. 在 `main` 的「技能目录」表与 `skills.json` 里登记，版本从 `v0.1.0` 起。
 4. 分支 README 写清「不适用场景」——边界比能力更能防止误用。
 
