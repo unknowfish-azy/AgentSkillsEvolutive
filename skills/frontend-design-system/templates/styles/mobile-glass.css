@@ -1,0 +1,255 @@
+/* ============================================================================
+   移动端液态玻璃主题层
+   ----------------------------------------------------------------------------
+   用法：给 body 或布局根节点挂 .glass-mobile，**只在该布局内生效**。
+   不要全局启用 —— 桌面端用液态玻璃会显得廉价，且 blur 在低端 Windows 上掉帧。
+
+   五条手法：
+   1. 系统色板 + 语义化标签色，克制用色；
+   2. 液态玻璃：半透明材质 + 高饱和模糊 + 顶部高光 + 极细白色描边；
+   3. 连续圆角：卡片 20–24px，弹层 26–28px，胶囊按钮 999px；
+   4. 动态细节：弹簧按压、卡片轻抬、弹层上浮、页面推入，全部可降级；
+   5. 触控目标 ≥ 44px，字号 ≥ 13px。
+
+   本文件不改变任何业务布局，只覆盖颜色、圆角、阴影与动效。
+   依赖：tokens.css + base.css + components.css
+   ========================================================================== */
+
+.glass-mobile {
+  /* ---- 系统色板 ---- */
+  --ios-blue: #007aff;
+  --ios-blue-dark: #0062cc;
+  --ios-green: #34c759;
+  --ios-orange: #ff9500;
+  --ios-red: #ff3b30;
+  --ios-teal: #30b0c7;
+  --ios-indigo: #5856d6;
+  --ios-gray: #8e8e93;
+
+  /* ---- 语义化标签色 ---- */
+  --ios-label: #1c1c1e;
+  --ios-label-2: rgba(60, 60, 67, 0.62);
+  --ios-label-3: rgba(60, 60, 67, 0.32);
+  --ios-separator: rgba(60, 60, 67, 0.14);
+  --ios-fill: rgba(118, 118, 128, 0.12);
+
+  /* ---- 液态玻璃材质 ---- */
+  --ios-glass: rgba(255, 255, 255, 0.72);
+  --ios-glass-strong: rgba(255, 255, 255, 0.88);
+  --ios-glass-border: rgba(255, 255, 255, 0.66);
+  --ios-glass-shadow:
+    0 1px 1px rgba(15, 23, 42, 0.04),
+    0 18px 44px -28px rgba(15, 23, 42, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --ios-blur: blur(30px) saturate(180%);
+
+  /* ---- 动效曲线 ---- */
+  --ios-spring: cubic-bezier(0.32, 1.28, 0.44, 1);
+  --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* 按压反馈要「立刻」，比常规过渡快一档 */
+  --ios-press-duration: 120ms;
+
+  /* ---- 覆写设计令牌 ---- */
+  --app-bg: #f2f2f7;
+  --app-bg-deep: #e8e8ed;
+  --app-surface: rgba(255, 255, 255, 0.9);
+  --app-surface-2: rgba(255, 255, 255, 0.66);
+  --app-text: var(--ios-label);
+  --app-text-sub: var(--ios-label-2);
+  --app-text-muted: rgba(60, 60, 67, 0.56);
+  --app-border: var(--ios-separator);
+  --app-border-strong: rgba(60, 60, 67, 0.22);
+  --app-primary: var(--ios-blue);
+  --app-primary-dark: var(--ios-blue-dark);
+  --app-primary-soft: rgba(0, 122, 255, 0.1);
+  --app-accent: var(--ios-teal);
+  --app-warn: var(--ios-orange);
+  --app-warn-soft: rgba(255, 149, 0, 0.12);
+  --app-danger: var(--ios-red);
+  --app-danger-soft: rgba(255, 59, 48, 0.1);
+
+  --app-radius-lg: 22px;
+  --app-radius-xl: 26px;
+
+  --page-accent: var(--ios-blue);
+  --page-accent-light: #64d2ff;
+  --page-accent-soft: rgba(0, 122, 255, 0.1);
+  --page-accent-border: rgba(0, 122, 255, 0.28);
+  --page-glow-a: rgba(0, 122, 255, 0.1);
+  --page-glow-b: rgba(255, 149, 0, 0.08);
+
+  /* 移动端去掉纸张噪点：小屏上噪点会糊成脏块 */
+  --app-gutter: 16px;
+}
+
+.glass-mobile::before {
+  display: none;
+}
+
+.glass-mobile body,
+body.glass-mobile {
+  background-color: var(--app-bg);
+  background-image: none;
+}
+
+/* ---------------------------------------------------------------------------
+   一、玻璃卡片
+   ------------------------------------------------------------------------- */
+.glass-mobile .el-card,
+.glass-mobile .panel,
+.glass-mobile .stat-card {
+  border: 0.5px solid var(--ios-glass-border);
+  background: var(--ios-glass);
+  box-shadow: var(--ios-glass-shadow);
+  -webkit-backdrop-filter: var(--ios-blur);
+  backdrop-filter: var(--ios-blur);
+}
+
+.glass-mobile .el-card:hover,
+.glass-mobile .panel:hover {
+  background: var(--ios-glass-strong);
+  box-shadow:
+    0 1px 1px rgba(15, 23, 42, 0.05),
+    0 22px 48px -30px rgba(15, 23, 42, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ---------------------------------------------------------------------------
+   二、玻璃导航栏 / 底部标签栏
+   ------------------------------------------------------------------------- */
+.glass-mobile .app-bar,
+.glass-mobile .tab-bar {
+  position: sticky;
+  z-index: var(--app-z-sticky);
+  border-bottom: 0.5px solid var(--ios-separator);
+  background: var(--ios-glass);
+  -webkit-backdrop-filter: var(--ios-blur);
+  backdrop-filter: var(--ios-blur);
+}
+
+.glass-mobile .tab-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-top: 0.5px solid var(--ios-separator);
+  border-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   三、触控目标与字号
+   移动端最容易做的两件事：把点击区做大，把字做大。
+   ------------------------------------------------------------------------- */
+.glass-mobile .el-button {
+  min-height: 44px;
+  border-radius: var(--app-radius-pill);
+  font-size: 15px;
+  font-weight: var(--app-weight-medium);
+}
+
+.glass-mobile .el-button--small {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.glass-mobile .el-button:active {
+  transform: scale(0.97);
+  transition: transform var(--ios-press-duration) var(--ios-spring);
+}
+
+.glass-mobile .el-input__wrapper,
+.glass-mobile .el-select__wrapper {
+  min-height: 44px;
+  border-radius: var(--app-radius-md);
+  background: var(--ios-glass-strong);
+  box-shadow: 0 0 0 0.5px var(--ios-separator) inset;
+}
+
+.glass-mobile .el-textarea__inner {
+  border-radius: var(--app-radius-md);
+  background: var(--ios-glass-strong);
+  font-size: 15px;
+}
+
+.glass-mobile body,
+.glass-mobile {
+  font-size: 15px;
+}
+
+.glass-mobile .el-table td.el-table__cell {
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   四、底部安全区
+   有 home indicator 的设备上，固定底栏必须让出这段。
+   ------------------------------------------------------------------------- */
+.glass-mobile .page {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0));
+}
+
+/* ---------------------------------------------------------------------------
+   五、深色玻璃
+   ------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  .glass-mobile {
+    --ios-label: #f2f2f7;
+    --ios-label-2: rgba(235, 235, 245, 0.62);
+    --ios-label-3: rgba(235, 235, 245, 0.32);
+    --ios-separator: rgba(84, 84, 88, 0.5);
+    --ios-fill: rgba(118, 118, 128, 0.24);
+
+    --ios-glass: rgba(28, 28, 30, 0.72);
+    --ios-glass-strong: rgba(28, 28, 30, 0.9);
+    --ios-glass-border: rgba(255, 255, 255, 0.14);
+    --ios-glass-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.4),
+      0 18px 44px -28px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    --app-bg: #000000;
+    --app-bg-deep: #0a0a0c;
+    --app-surface: rgba(28, 28, 30, 0.9);
+    --app-surface-2: rgba(44, 44, 46, 0.66);
+    --app-primary: #0a84ff;
+    --app-primary-dark: #409cff;
+    --app-primary-soft: rgba(10, 132, 255, 0.16);
+    --app-text: var(--ios-label);
+    --app-text-sub: var(--ios-label-2);
+    --app-text-muted: rgba(235, 235, 245, 0.5);
+    --app-border: var(--ios-separator);
+    --page-accent: #0a84ff;
+    --page-accent-soft: rgba(10, 132, 255, 0.16);
+    --page-accent-border: rgba(10, 132, 255, 0.34);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   六、降级：不支持 backdrop-filter 的浏览器
+   没有模糊的玻璃会变成「半透明污渍」，必须退回实色。
+   ------------------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-mobile .el-card,
+  .glass-mobile .panel,
+  .glass-mobile .stat-card,
+  .glass-mobile .app-bar,
+  .glass-mobile .tab-bar {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   七、降级：低端设备关掉模糊，只留材质
+   blur 在移动端是最贵的属性，比阴影贵一个数量级。
+   ------------------------------------------------------------------------- */
+.glass-mobile.reduced-fx .el-card,
+.glass-mobile.reduced-fx .panel,
+.glass-mobile.reduced-fx .stat-card,
+.glass-mobile.reduced-fx .app-bar,
+.glass-mobile.reduced-fx .tab-bar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--ios-glass-strong);
+}

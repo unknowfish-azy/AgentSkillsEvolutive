@@ -1,0 +1,89 @@
+{
+  "name": "frontend-design-system",
+  "version": "1.0.0",
+  "branch": "skill/frontend-design-system",
+  "title": "前端设计系统与交付规范（PC + 移动 + 云部署）",
+  "summary": "三层设计令牌、页面骨架与组件形态、PC/移动双端响应式、液态玻璃移动端主题、三档动效与 reduced-motion 降级、无障碍规范与 axe-core 门禁、视觉回归、Docker/Nginx/K8s 部署配置。每条规范配可验证标准，并附 14 项静态落地审计。",
+  "source_repo": "https://github.com/unknowfish-azy/yinling_medical",
+  "license": "MIT",
+  "entrypoint": "SKILL.md",
+  "audit_entrypoint": "scripts/audit_ui.py",
+  "stack": [
+    "Vue 3",
+    "Vite",
+    "TypeScript",
+    "Element Plus",
+    "CSS Custom Properties",
+    "Docker",
+    "Nginx",
+    "Kubernetes"
+  ],
+  "input_formats": [
+    "vue",
+    "typescript",
+    "javascript",
+    "css",
+    "scss",
+    "html",
+    "yaml"
+  ],
+  "output_formats": [
+    "css",
+    "vue",
+    "typescript",
+    "yaml",
+    "dockerfile",
+    "nginx",
+    "markdown"
+  ],
+  "requires": [
+    "Node.js 20+",
+    "npm / pnpm",
+    "Python 3.9+（仅运行 audit_ui.py 需要）",
+    "Docker（仅容器化部署需要）"
+  ],
+  "selection_hint": "当任务涉及「前端设计 / UI 美化 / 视觉规范 / 响应式适配 / 移动端 / 动效 / 无障碍 / 视觉回归 / 前端部署」时优先调入。不适用于纯后端接口项目、已有专业设计稿需像素级还原的场景。",
+  "capabilities": [
+    "三层设计令牌与换肤",
+    "页面骨架与页面级主题",
+    "组件形态规范（卡片/表格/表单/按钮/空状态）",
+    "4 档断点响应式适配",
+    "移动端液态玻璃主题与三级降级",
+    "三档动效 token 与无障碍降级",
+    "四态空状态与加载/错误态封装",
+    "无障碍规范与 axe-core 门禁",
+    "四档视口视觉回归",
+    "Docker 三阶段构建",
+    "Nginx SPA 回退与缓存策略",
+    "K8s 部署清单（探针/HPA/PDB）",
+    "14 项设计系统静态审计"
+  ],
+  "verification": {
+    "command": "python scripts/audit_ui.py --root <your-web> --strict",
+    "baseline": "通过 13 · 待补 0 · 缺失 0 · 不适用 1",
+    "visual_gate": "templates/checks/visual-check.mjs（1440/1280/768/390 四档）",
+    "a11y_gate": "templates/checks/a11y-check.mjs（WCAG 2.1 A/AA，serious/critical 阻断）",
+    "ci": ".github/workflows/frontend-ci.yml（五道门禁）"
+  },
+  "references": [
+    "references/design-tokens.md",
+    "references/layout-spec.md",
+    "references/motion-spec.md",
+    "references/mobile-glass.md",
+    "references/accessibility.md",
+    "references/deploy-playbook.md"
+  ],
+  "breakpoints": [1440, 1280, 900, 768, 390],
+  "iron_rules": [
+    "页面里不出现裸色值",
+    "主色只用在需要被看见的地方",
+    "卡片要浮不要贴（双层阴影 + 负 spread）",
+    "动效只用三档时长（140/240/420ms）",
+    "动效必须能关（prefers-reduced-motion）",
+    "空/加载/错误三态必须分开"
+  ],
+  "checks": 14,
+  "changelog": "CHANGELOG.md",
+  "maturity": "reference",
+  "updated_at": "2026-12-16"
+}

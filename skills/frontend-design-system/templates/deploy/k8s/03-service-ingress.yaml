@@ -1,0 +1,74 @@
+# Service + Ingress
+# 原则：只暴露 web；数据库、缓存、对象存储全部走内网，不给 Service。
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+  namespace: app
+spec:
+  type: ClusterIP
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  # 会话保持不需要：静态站点无状态
+---
+# 公网入口。按需换成云厂商的 ELB / Ingress Controller，并在此处接 WAF 与证书。
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: app
+  annotations:
+    # 云厂商 ELB 参数（华为云示例，阿里云/腾讯云换成对应注解）
+    kubernetes.io/elb.class: union
+    kubernetes.io/elb.port: "443"
+    # 让后端拿到真实客户端 IP
+    nginx.ingress.kubernetes.io/enable-real-ip: "true"
+    # 上传体积
+    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
+    # 长连接（SSE）不被切断
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: cce
+  tls:
+    - hosts:
+        - app.example.com
+      secretName: app-tls
+  rules:
+    - host: app.example.com
+      http:
+        paths:
+          # 静态资源
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-service
+                port:
+                  number: 80
+          # 接口：直接打到后端，少一跳
+          - path: /backend
+            pathType: Prefix
+            backend:
+              service:
+                name: api-service
+                port:
+                  number: 8080
+---
+# 证书（cert-manager 方式，可选）
+# apiVersion: cert-manager.io/v1
+# kind: Certificate
+# metadata:
+#   name: app-tls
+#   namespace: app
+# spec:
+#   secretName: app-tls
+#   issuerRef:
+#     name: letsencrypt-prod
+#     kind: ClusterIssuer
+#   dnsNames:
+#     - app.example.com

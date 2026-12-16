@@ -1,0 +1,262 @@
+/* ============================================================================
+   动效层
+   ----------------------------------------------------------------------------
+   这一层只做「看上去怎么动」，不承载任何业务语义。五条硬约定：
+
+   1. 时长只用三个 token（fast / base / slow），不要临时写 0.3s；
+   2. 位移距离控制在 30px 以内 —— 幅度大了会晕，尤其在中老年用户场景；
+   3. 所有动效必须在 prefers-reduced-motion 下退化为「无位移、无延迟」；
+   4. 只在 transform / opacity / box-shadow 上做动画，不动 width / height，
+      避免长列表页面重排掉帧；
+   5. 同一屏内错峰入场的总时长不超过 600ms，否则用户会觉得「卡」。
+
+   依赖：tokens.css
+   ========================================================================== */
+
+/* ============================================================================
+   一、路由切换：方向感知的「流动」过渡
+   前进：新页从右侧轻推入，旧页向左退半步；后退方向相反。
+   用 out-in 模式：旧页先撤、新页再进，图表类页面不会因容器仍在过渡而算错尺寸。
+   ========================================================================== */
+.route-forward-enter-from {
+  opacity: 0;
+  transform: translate3d(26px, 0, 0) scale(0.988);
+  filter: blur(3px);
+}
+
+.route-forward-leave-to {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0) scale(0.992);
+  filter: blur(2px);
+}
+
+.route-back-enter-from {
+  opacity: 0;
+  transform: translate3d(-26px, 0, 0) scale(0.988);
+  filter: blur(3px);
+}
+
+.route-back-leave-to {
+  opacity: 0;
+  transform: translate3d(16px, 0, 0) scale(0.992);
+  filter: blur(2px);
+}
+
+.route-forward-enter-active,
+.route-back-enter-active {
+  transition:
+    opacity var(--app-duration-base) var(--app-ease-out),
+    transform var(--app-duration-base) var(--app-ease-out),
+    filter var(--app-duration-base) var(--app-ease-out);
+  will-change: transform, opacity, filter;
+}
+
+.route-forward-leave-active,
+.route-back-leave-active {
+  transition:
+    opacity 150ms ease-in,
+    transform 150ms ease-in,
+    filter 150ms ease-in;
+  will-change: transform, opacity, filter;
+}
+
+/* 手机 GPU 余量小，整页模糊收益不高，去掉模糊只保留位移 */
+@media (max-width: 640px) {
+  .route-forward-enter-from,
+  .route-forward-leave-to,
+  .route-back-enter-from,
+  .route-back-leave-to {
+    filter: none;
+  }
+}
+
+/* ============================================================================
+   二、内容错峰入场
+   用法：给同屏元素依次加 .stagger-item，用 --i 控制次序。
+   位移 10px、时长 320ms、每项延迟 40ms，总时长封顶 600ms。
+   ========================================================================== */
+.stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: stagger-in var(--app-duration-slow) var(--app-ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes stagger-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 滚动揭示：元素进入视口后才动，避免首屏一次性全放完 */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity var(--app-duration-slow) var(--app-ease-out),
+    transform var(--app-duration-slow) var(--app-ease-out);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ============================================================================
+   三、卡片与列表项
+   ========================================================================== */
+.card-lift {
+  transition:
+    transform var(--app-transition) var(--app-ease-out),
+    box-shadow var(--app-transition) var(--app-ease-out),
+    border-color var(--app-transition);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow-md);
+}
+
+/* 被点中的东西才用回弹曲线，不要大面积用 */
+.press-spring {
+  transition: transform var(--app-duration-fast) var(--app-ease-spring);
+}
+
+.press-spring:active {
+  transform: scale(0.97);
+}
+
+/* 列表项插入/删除 */
+.list-item-enter-from {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+.list-item-leave-to {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.list-item-enter-active,
+.list-item-leave-active {
+  transition:
+    opacity var(--app-duration-base) var(--app-ease-out),
+    transform var(--app-duration-base) var(--app-ease-out);
+}
+
+.list-item-move {
+  transition: transform var(--app-duration-base) var(--app-ease-out);
+}
+
+/* ============================================================================
+   四、弹层
+   ========================================================================== */
+.overlay-fade-enter-from,
+.overlay-fade-leave-to {
+  opacity: 0;
+}
+
+.overlay-fade-enter-active,
+.overlay-fade-leave-active {
+  transition: opacity var(--app-duration-base) var(--app-ease-out);
+}
+
+.dialog-rise-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.98);
+}
+
+.dialog-rise-leave-to {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.99);
+}
+
+.dialog-rise-enter-active,
+.dialog-rise-leave-active {
+  transition:
+    opacity var(--app-duration-base) var(--app-ease-out),
+    transform var(--app-duration-base) var(--app-ease-out);
+}
+
+.drawer-slide-enter-from,
+.drawer-slide-leave-to {
+  transform: translate3d(100%, 0, 0);
+}
+
+.drawer-slide-enter-active,
+.drawer-slide-leave-active {
+  transition: transform var(--app-duration-slow) var(--app-ease-out);
+}
+
+/* ============================================================================
+   五、状态反馈
+   ========================================================================== */
+/* 加载中的呼吸 */
+.breathing {
+  animation: breathing 2.4s var(--app-ease-in-out) infinite;
+}
+
+@keyframes breathing {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* 操作成功的一次性脉冲：只闪一下，不循环 */
+.pulse-once {
+  animation: pulse-once 620ms var(--app-ease-out);
+}
+
+@keyframes pulse-once {
+  0% {
+    box-shadow: 0 0 0 0 var(--page-accent-border);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* 数字滚动：配合 JS 用，CSS 只保证不抖 */
+.count-up {
+  font-variant-numeric: tabular-nums;
+  will-change: contents;
+}
+
+/* ============================================================================
+   六、无障碍：尊重系统偏好
+   这一整段不能删。删了就是无障碍回归。
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 位移类动画必须彻底去掉，否则只剩「闪」更难受 */
+  .stagger-item,
+  .reveal-on-scroll,
+  .route-forward-enter-from,
+  .route-back-enter-from,
+  .dialog-rise-enter-from {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .card-lift:hover,
+  .press-spring:active,
+  .el-button:active {
+    transform: none !important;
+  }
+}
