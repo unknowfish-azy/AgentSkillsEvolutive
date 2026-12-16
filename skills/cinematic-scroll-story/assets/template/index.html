@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic Scroll Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="hud" aria-hidden="true">
+  <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.6"/><circle cx="50" cy="50" r="48.8"/></svg>
+  <i class="tick top"></i><i class="tick bottom"></i>
+  <div class="rail"><div class="ruler"></div><div class="readout"><span id="readout"></span></div></div>
+</div>
+
+<header>
+  <span class="brand" id="brand"></span>
+  <a class="cta" id="cta" href="#"></a>
+</header>
+
+<main id="story"></main>
+<div class="chip" id="chip" aria-hidden="true"></div>
+
+<!-- Theme: theme.js, or themes/NAME.js with ?theme=NAME -->
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    var src = t && /^[\w-]+$/.test(t) ? 'themes/' + t + '.js' : 'theme.js';
+    document.write('<script src="' + src + '"><\/script>');
+  })();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>
