@@ -17,12 +17,10 @@
 
 ## 2. 选择规则
 
-按 `skills.json` 的 `input_formats` 做**格式匹配**，不做语义猜测。当前目录共 41 个技能，覆盖逆向/安全、情报采集、浏览器验证、设计/UI、Web 账号与前端、游戏资产、ML 工具链、生活决策、NBA CV 证据等领域：
+按 `skills.json` 的 `input_formats` 做**格式匹配**，不做语义猜测。当前目录共 39 个技能，覆盖逆向/安全、情报采集、浏览器验证、设计/UI、游戏资产、ML 工具链、生活决策、NBA CV 证据等领域：
 
 - 输入是分镜 JSON + 录屏 / 静帧 → `demo-video-director`
 - 输入是比赛视频 / 帧目录 / LabelMe / pose17 / tracks / 训练脚本 → `nba-cv-pipeline`
-- 输入是 Java / Kotlin / SQL / TS / Vue，且涉及注册、登录、权限、管理后台 → `web-auth-admin-kit`
-- 输入是 Vue / TS / CSS / HTML，且涉及前端设计、响应式、移动端、无障碍、前端部署 → `frontend-design-system`
 - 输入是本地仓库 / 社区文章 / 公开视频元数据 → 查 `intel.harvest` 域的 scout / hunter 类技能
 - 输入是 APK / DEX / SO / 二进制 / 授权研究目标 → 查 `security.reverse` 域技能，并先确认授权范围
 - 输入是 Vite 前端 / Playwright / 浏览器 → 查 `dev.browser` 域技能
@@ -32,8 +30,6 @@
 命中多个技能时，按 `skills.json` 的 `domain` 与 `not_for` 二次筛选；`not_for` 命中即拒绝执行并说明原因。
 
 一个任务可能同时命中两个技能（例如「先剪一条演示片，再分析其中球员」）。此时**按顺序串行**：先做视频产出，再对成片做证据分析，两次运行目录分开，不要共用 `raw/` 或 `runs/`。
-
-Web 项目里 `web-auth-admin-kit` 与 `frontend-design-system` 常同时命中（后端账号体系 + 前端界面）。此时**分层落地**：先用 `#40` 把后端接口、迁移与审计跑通并通过 `audit_auth.py --strict`，再用 `#41` 接前端令牌与路由守卫。两侧共享契约是「响应字段名」与「错误码」，以 `web-auth-admin-kit` 的 `references/api-contract.md` 为准，不要两边各写一套。
 
 ---
 
