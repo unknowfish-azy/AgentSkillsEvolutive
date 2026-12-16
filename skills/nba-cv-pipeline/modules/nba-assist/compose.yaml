@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    image: nba-assist:local
+    ports:
+      - "127.0.0.1:8768:8768"
+    volumes:
+      - ./data:/data
+      - ./workspace:/workspace
+    environment:
+      NBA_STORAGE: ${NBA_STORAGE:-local}
+      NBA_EXECUTOR: ${NBA_EXECUTOR:-local}
+      NBA_TRAINING_BACKEND: ${NBA_TRAINING_BACKEND:-local}
+      NBA_TRAINING_S3_OUTPUT: ${NBA_TRAINING_S3_OUTPUT:-}
+      NBA_S3_BUCKET: ${NBA_S3_BUCKET:-}
+      NBA_S3_PREFIX: ${NBA_S3_PREFIX:-nba-assist}
+      NBA_S3_ENDPOINT: ${NBA_S3_ENDPOINT:-}
+      NBA_BATCH_QUEUE: ${NBA_BATCH_QUEUE:-}
+      NBA_BATCH_JOB_DEFINITION: ${NBA_BATCH_JOB_DEFINITION:-}
+      NBA_BATCH_ATTEMPTS: ${NBA_BATCH_ATTEMPTS:-1}
+      NBA_MAX_SECONDS: ${NBA_MAX_SECONDS:-7200}
+      NBA_SAGEMAKER_ROLE_ARN: ${NBA_SAGEMAKER_ROLE_ARN:-}
+      NBA_SAGEMAKER_IMAGE: ${NBA_SAGEMAKER_IMAGE:-}
+      NBA_SAGEMAKER_INSTANCE: ${NBA_SAGEMAKER_INSTANCE:-ml.g5.xlarge}
+      NBA_VOLUME_GB: ${NBA_VOLUME_GB:-100}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+    restart: unless-stopped

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nba-cv-tools"
+dynamic = ["version"]
+description = "Evidence-gated NBA skeleton and player identity helpers"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+video = ["numpy>=1.24", "opencv-python>=4.8", "ultralytics>=8.3"]
+ocr = ["easyocr>=1.7"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+py-modules = ["skeleton_labeler", "player_identity_cv", "identity_evidence", "run_cv_tools", "video_identity_pipeline", "nba_cv_version"]
+
+[tool.setuptools.dynamic]
+version = {attr = "nba_cv_version.__version__"}
+
+[project.scripts]
+nba-cv = "run_cv_tools:main"

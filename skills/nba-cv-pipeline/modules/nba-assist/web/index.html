@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>NBA Assist</title>
+<style>body{font:15px system-ui;margin:2rem;max-width:1100px}button,input,select{padding:.45rem;margin:.2rem}#frames img{max-width:360px;border:1px solid #ccc}.card{border:1px solid #ddd;padding:1rem;margin:.7rem 0}</style>
+<h1>NBA Assist</h1><p>证据保留的视频识别、轨迹和人工标注工具。所有自动身份和事件都是候选，必须人工确认。</p>
+<section class=card><button onclick="inventory()">刷新素材</button><pre id=inventory></pre><h3>新建任务</h3><label>game_id <input id=game value="new-game"></label><label>source <input id=source size=70></label><br><label>model <input id=model size=70></label><br><label>seconds <input id=seconds type=number value=10></label><label>sample FPS <input id=fps type=number value=3></label><button onclick="create()">开始推理</button></section>
+<section class=card><button onclick="jobs()">刷新任务</button><div id=list></div></section><section class=card id=review></section>
+<script>
+async function api(u,o){let r=await fetch(u,o);let j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j}
+async function inventory(){let j=await api('/api/inventory');inventoryEl.textContent=JSON.stringify(j,null,2);if(j.videos[0])source.value=j.videos[0];if(j.models[0])model.value=j.models[0]};let inventoryEl=document.querySelector('#inventory');
+async function create(){try{let j=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:game.value,source:source.value,model:model.value,seconds:+seconds.value,sample_fps:+fps.value,width:960})});alert('任务 '+j.id+' 已创建');jobs()}catch(e){alert(e)}}
+async function jobs(){try{let j=await api('/api/jobs');list.innerHTML=j.map(x=>`<div><b>${x.id}</b> ${x.game_id} ${x.status} ${x.processed_frames||''}<button onclick="openJob('${x.id}')">打开</button></div>`).join('')}catch(e){alert(e)}}
+async function openJob(id){try{let j=await api('/api/jobs/'+id);let frame=j.frames?.[0];review.innerHTML=`<h2>${id} ${j.status}</h2><p>观察 ${j.observations.length}，已确认帧 ${j.approved_frames.length}。等待完成后可逐帧复核。</p>`+(frame?`<img src="/files/${id}/frames/${frame.file}"><br><button onclick="approve('${id}',${frame.index})">确认第 ${frame.index} 帧</button>`:'');}catch(e){alert(e)}}
+async function approve(id,frame){try{await api('/api/jobs/'+id+'/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'approve_frame',frame,reviewer:prompt('审阅者姓名')||''})});openJob(id)}catch(e){alert(e)}}
+inventory();jobs();
+</script>

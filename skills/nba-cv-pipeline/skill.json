@@ -7,7 +7,18 @@
   "one_liner": "NBA 比赛视频的证据链：骨骼/身份/在场证据 → 数据审计 → 训练派发 → 训练监督哨兵。",
   "input_formats": ["mp4", "frames-dir", "labelme/json", "pose17/json", "tracks/jsonl", "python-script"],
   "output_formats": ["evidence.jsonl", "trajectories.json", "presence.jsonl", "review_queue.jsonl", "run_manifest.json", "supervision.md"],
-  "entrypoint": "scripts/run_cv_tools.py",
+  "entrypoint": "run_cv_tools.py",
+  "entrypoints": [
+    "run_cv_tools.py",
+    "video_identity_pipeline.py",
+    "identity_evidence.py",
+    "skeleton_labeler.py",
+    "nba_data_guard.py",
+    "basketball_track_guard.py",
+    "shot_event_fsm.py",
+    "modules/nba-assist",
+    "modules/sentry"
+  ],
   "requires": ["python>=3.10", "ffmpeg+ffprobe", "ultralytics", "opencv", "dotnet8 (sentry)"],
   "not_for": ["非篮球视频身份结论", "把分数当概率", "无真人抽检的身份确证"]
 }

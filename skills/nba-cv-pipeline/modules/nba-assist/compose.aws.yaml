@@ -1,0 +1,7 @@
+# Optional: use an existing local AWS profile. No keys are copied into the image.
+services:
+  app:
+    volumes:
+      - ${AWS_CONFIG_DIR:?Set AWS_CONFIG_DIR to your AWS profile directory}:/root/.aws:ro
+    environment:
+      AWS_PROFILE: ${AWS_PROFILE:-default}
