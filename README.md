@@ -8,7 +8,7 @@
 ![data](https://img.shields.io/badge/data-local--first-orange)
 ![upstream](https://img.shields.io/badge/upstream-self--hosted-lightgrey)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![skills](https://img.shields.io/badge/skills-39-brightgreen)
+![skills](https://img.shields.io/badge/skills-45-brightgreen)
 
 ---
 
@@ -39,7 +39,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 
 ## 技能目录（Catalog）
 
-共 **39** 个技能：2 个既有稳定技能 + 37 个本次从本地资产登记入库的技能。
+共 **45** 个技能：2 个既有稳定技能 + **43 个新增**（37 个来自本机 C/D/E 盘技能资产，6 个由飞书文档《cinematic-scroll-story》按功能模块整理）。来源与口径见 [`docs/INVENTORY.md`](docs/INVENTORY.md) 与 [`docs/FEISHU-INTAKE.md`](docs/FEISHU-INTAKE.md)。
 
 | # | 技能 | 一句话作用 | 吃进去 | 吐出来 | 分支 | 入口 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -82,6 +82,12 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 | 37 | `ai-pi-mode` | AI-PI v1.0 自定义模式（复刻用户 DSH 中的同名模式）。当用户提到 AI-PI、AI-PI v1.0、提示词注入研究、授权边界、五类授权、确定性槽位、占位符方法论、降级处理等技交类与授权研究场景时使用本技… | prompt-research-topic, authorization-scope | authorized-research-note | `skill/ai-pi-mode` | `SKILL.md` | v0.1.0 · beta |
 | 38 | `rea-reverse-mode` | REA 逆向模式（复刻用户 DSH 中的同名模式）。当用户提到 REA、逆向模式、逆向工程、Reverse Engineer Anything、Ghidra、.NET/APK/Android/WASM/JS 二进制分… | authorized-binary-target | reverse-engineering-workflow | `skill/rea-reverse-mode` | `SKILL.md` | v0.1.0 · beta |
 | 39 | `nba-player-evidence` | Use when extracting NBA player tracks, jersey OCR, appearance cues and conservative presence evidence from l… | match-video, pose17-json, labelme-json | evidence.jsonl, review-queue | `skill/nba-player-evidence` | `run_cv_tools.py` | v0.1.0 · beta |
+| 40 | `cinematic-scroll-story` | 用零依赖模板做"滚动即运镜"的电影感叙事网站：滚动推进场景、超大标题拼合、角落 HUD 随主题变化。 | topic-brief, theme.js, static-template | static-site, theme.js, index.html | `skill/cinematic-scroll-story` | `SKILL.md` | v0.1.0 · beta |
+| 41 | `skill-one-line-installer` | 把 GitHub 上的 Agent Skill 一句话装进 Claude Code / Codex / Cursor / WorkBuddy，并给出聊天模型回退方案。 | skill-repo-url, assistant-type | installed-skill-directory, new-session-instruction | `skill/skill-one-line-installer` | `SKILL.md` | v0.1.0 · beta |
+| 42 | `cinematic-theme-authoring` | 编写或修改 cinematic-scroll-story 的 theme.js：章节、标题、HUD、布局、转场、场景配色与中文排版。 | topic-brief, facts, theme.js | theme.js, chapter-outline | `skill/cinematic-theme-authoring` | `SKILL.md` | v0.1.0 · beta |
+| 43 | `cinematic-depth-planner` | 为滚动叙事章节选择 2D / 2.5D / 3D 三档立体感，并准备分层素材或 Blender + ffmpeg 预渲染镜头。 | chapter-outline, depth-level, image-generator or Blender | asset-prompts, layered-images, prerendered-video | `skill/cinematic-depth-planner` | `SKILL.md` | v0.1.0 · beta |
+| 44 | `cinematic-site-preview` | 本地预览零依赖叙事站并处理黑屏、python 命令缺失、改动不刷新、手机竖屏与减少动态效果。 | static-site-directory | localhost-preview-url, troubleshooting-result | `skill/cinematic-site-preview` | `SKILL.md` | v0.1.0 · beta |
+| 45 | `cinematic-static-publish` | 把叙事站静态目录发布到 GitHub Pages / Netlify / Vercel / Cloudflare Pages，并清理示例素材与核对许可。 | publish-ready-site-directory, host-choice | public-url, publish-checklist | `skill/cinematic-static-publish` | `SKILL.md` | v0.1.0 · beta |
 
 > 每个技能的详细摘要卡在 `skills/<name>/README.md`，机器可读字段在 `skills/<name>/skill.json`。
 > 完整来源清单与扫描口径见 [`docs/INVENTORY.md`](docs/INVENTORY.md)。
@@ -131,6 +137,12 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 | prompt-research-topic | `ai-pi-mode` | security/prompt |
 | authorized-binary-target | `rea-reverse-mode` | security/reverse |
 | match-video | `nba-player-evidence` | cv/evidence |
+| topic-brief | `cinematic-scroll-story` | web/storytelling |
+| skill-repo-url | `skill-one-line-installer` | dev/skill-install |
+| topic-brief | `cinematic-theme-authoring` | web/theme-authoring |
+| chapter-outline | `cinematic-depth-planner` | web/3d-assets |
+| static-site-directory | `cinematic-site-preview` | dev/local-preview |
+| publish-ready-site-directory | `cinematic-static-publish` | dev/static-publish |
 
 选不出来时：先看 `skills.json` 里每个技能的 `input_formats` 与 `output_formats`，格式对不上就不要硬套；正确做法是返回"无匹配技能"并列出候选格式。
 
@@ -143,7 +155,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 ```text
 AgentSkillsEvolutive/
 ├── README.md                  # 本文件：总目录 + 选择逻辑 + 进化理念
-├── skills.json                # 机器可读目录：39 个技能的 name / branch / formats / entrypoint
+├── skills.json                # 机器可读目录：45 个技能的 name / branch / formats / entrypoint
 ├── LICENSE                    # MIT（代码与数据许可分离声明）
 ├── docs/
 │   ├── ADOPTION.md            # 给 Agent / 模型的调用契约
@@ -153,7 +165,7 @@ AgentSkillsEvolutive/
     ├── demo-video-director/   # 摘要卡（完整代码在同名分支）
     │   ├── README.md
     │   └── skill.json
-    └── <其余 37 个技能>/  # 同上
+    └── <其余 43 个技能>/  # 同上
 ```
 
 技能分支内部结构（以各分支 `SKILL.md` 为准）：
@@ -220,6 +232,12 @@ skills/<name>/
 | `skill/ai-pi-mode` | ai-pi-mode | prompt-research-topic, authorization-scope | v0.1.0 · beta |
 | `skill/rea-reverse-mode` | rea-reverse-mode | authorized-binary-target | v0.1.0 · beta |
 | `skill/nba-player-evidence` | nba-player-evidence | match-video, pose17-json | v0.1.0 · beta |
+| `skill/cinematic-scroll-story` | cinematic-scroll-story | topic-brief, theme.js | v0.1.0 · beta |
+| `skill/skill-one-line-installer` | skill-one-line-installer | skill-repo-url, assistant-type | v0.1.0 · beta |
+| `skill/cinematic-theme-authoring` | cinematic-theme-authoring | topic-brief, facts | v0.1.0 · beta |
+| `skill/cinematic-depth-planner` | cinematic-depth-planner | chapter-outline, depth-level | v0.1.0 · beta |
+| `skill/cinematic-site-preview` | cinematic-site-preview | static-site-directory | v0.1.0 · beta |
+| `skill/cinematic-static-publish` | cinematic-static-publish | publish-ready-site-directory, host-choice | v0.1.0 · beta |
 
 进化规则（详见 `docs/EVOLUTION.md`）：
 
@@ -300,7 +318,7 @@ git clone -b skill/browser-scout --single-branch \
 
 | 日期 | 版本 | 变更 |
 | --- | --- | --- |
-| 2026-12-16 | 1.0.0 | 建立目录与契约；登记 39 个技能；新增 37 条技能分支；补充 AGI 进化理念与本地资产清单。 |
+| 2026-12-16 | 1.0.0 | 建立目录与契约；登记 45 个技能；新增 43 条技能分支；补充 AGI 进化理念与本地资产清单。 |
 | 2026-12-16 | 0.2.0 | 既有技能 `demo-video-director` v1.0.0、`nba-cv-pipeline` v1.1.0 稳定入库。 |
 
 ### 路线图

@@ -1056,6 +1056,176 @@
         "把分数当校准概率"
       ],
       "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。"
+    },
+    {
+      "name": "cinematic-scroll-story",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/cinematic-scroll-story",
+      "domain": "web/storytelling",
+      "one_liner": "用零依赖模板做\"滚动即运镜\"的电影感叙事网站：滚动推进场景、超大标题拼合、角落 HUD 随主题变化。",
+      "input_formats": [
+        "topic-brief",
+        "theme.js",
+        "static-template"
+      ],
+      "output_formats": [
+        "static-site",
+        "theme.js",
+        "index.html",
+        "publish-ready directory"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "Python>=3.8（本地预览时）",
+        "浏览器",
+        "可选：AI 生图 / Blender + ffmpeg（2.5D / 3D）"
+      ],
+      "not_for": [
+        "普通仪表盘后台",
+        "纯视频剪辑",
+        "需要服务端渲染的应用"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+      "source": "飞书文档整理 + 上游 MIT 仓库"
+    },
+    {
+      "name": "skill-one-line-installer",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/skill-one-line-installer",
+      "domain": "dev/skill-install",
+      "one_liner": "把 GitHub 上的 Agent Skill 一句话装进 Claude Code / Codex / Cursor / WorkBuddy，并给出聊天模型回退方案。",
+      "input_formats": [
+        "skill-repo-url",
+        "assistant-type"
+      ],
+      "output_formats": [
+        "installed-skill-directory",
+        "new-session-instruction"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "npx（方式一）或 git（方式二/三）或手工解压 ZIP"
+      ],
+      "not_for": [
+        "纯网页聊天窗口直接安装",
+        "无文件写入权限的助手"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+      "source": "飞书文档整理 + 上游 MIT 仓库"
+    },
+    {
+      "name": "cinematic-theme-authoring",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/cinematic-theme-authoring",
+      "domain": "web/theme-authoring",
+      "one_liner": "编写或修改 cinematic-scroll-story 的 theme.js：章节、标题、HUD、布局、转场、场景配色与中文排版。",
+      "input_formats": [
+        "topic-brief",
+        "facts",
+        "theme.js"
+      ],
+      "output_formats": [
+        "theme.js",
+        "chapter-outline"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "文本编辑器",
+        "references/design-spec.md"
+      ],
+      "not_for": [
+        "改引擎 engine.js",
+        "生成 3D 镜头",
+        "无事实依据地编造品牌数据"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+      "source": "飞书文档整理 + 上游 MIT 仓库"
+    },
+    {
+      "name": "cinematic-depth-planner",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/cinematic-depth-planner",
+      "domain": "web/3d-assets",
+      "one_liner": "为滚动叙事章节选择 2D / 2.5D / 3D 三档立体感，并准备分层素材或 Blender + ffmpeg 预渲染镜头。",
+      "input_formats": [
+        "chapter-outline",
+        "depth-level",
+        "image-generator or Blender"
+      ],
+      "output_formats": [
+        "asset-prompts",
+        "layered-images",
+        "prerendered-video",
+        "blender-scripts"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "AI 生图工具（2.5D）",
+        "Blender + ffmpeg（3D）"
+      ],
+      "not_for": [
+        "要求访客实时自由环视的 3D",
+        "只会用 2D 章节的场景"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+      "source": "飞书文档整理 + 上游 MIT 仓库"
+    },
+    {
+      "name": "cinematic-site-preview",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/cinematic-site-preview",
+      "domain": "dev/local-preview",
+      "one_liner": "本地预览零依赖叙事站并处理黑屏、python 命令缺失、改动不刷新、手机竖屏与减少动态效果。",
+      "input_formats": [
+        "static-site-directory"
+      ],
+      "output_formats": [
+        "localhost-preview-url",
+        "troubleshooting-result"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "Python>=3.8（或 Windows 的 py 启动器）",
+        "现代浏览器"
+      ],
+      "not_for": [
+        "线上部署",
+        "需要构建步骤的项目"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+      "source": "飞书文档整理 + 上游 MIT 仓库"
+    },
+    {
+      "name": "cinematic-static-publish",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/cinematic-static-publish",
+      "domain": "dev/static-publish",
+      "one_liner": "把叙事站静态目录发布到 GitHub Pages / Netlify / Vercel / Cloudflare Pages，并清理示例素材与核对许可。",
+      "input_formats": [
+        "publish-ready-site-directory",
+        "host-choice"
+      ],
+      "output_formats": [
+        "public-url",
+        "publish-checklist"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "一个静态托管账号",
+        "站点已完成本地预览"
+      ],
+      "not_for": [
+        "服务端渲染应用",
+        "含未授权图片/视频的站点"
+      ],
+      "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+      "source": "飞书文档整理 + 上游 MIT 仓库"
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "name": "cinematic-scroll-story",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/cinematic-scroll-story",
+  "domain": "web/storytelling",
+  "one_liner": "用零依赖模板做\"滚动即运镜\"的电影感叙事网站：滚动推进场景、超大标题拼合、角落 HUD 随主题变化。",
+  "input_formats": [
+    "topic-brief",
+    "theme.js",
+    "static-template"
+  ],
+  "output_formats": [
+    "static-site",
+    "theme.js",
+    "index.html",
+    "publish-ready directory"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "Python>=3.8（本地预览时）",
+    "浏览器",
+    "可选：AI 生图 / Blender + ffmpeg（2.5D / 3D）"
+  ],
+  "not_for": [
+    "普通仪表盘后台",
+    "纯视频剪辑",
+    "需要服务端渲染的应用"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "source": "飞书文档整理 + 上游 MIT 仓库"
+}

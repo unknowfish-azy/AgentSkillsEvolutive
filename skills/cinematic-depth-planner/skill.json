@@ -1,0 +1,30 @@
+{
+  "name": "cinematic-depth-planner",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/cinematic-depth-planner",
+  "domain": "web/3d-assets",
+  "one_liner": "为滚动叙事章节选择 2D / 2.5D / 3D 三档立体感，并准备分层素材或 Blender + ffmpeg 预渲染镜头。",
+  "input_formats": [
+    "chapter-outline",
+    "depth-level",
+    "image-generator or Blender"
+  ],
+  "output_formats": [
+    "asset-prompts",
+    "layered-images",
+    "prerendered-video",
+    "blender-scripts"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "AI 生图工具（2.5D）",
+    "Blender + ffmpeg（3D）"
+  ],
+  "not_for": [
+    "要求访客实时自由环视的 3D",
+    "只会用 2D 章节的场景"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "source": "飞书文档整理 + 上游 MIT 仓库"
+}

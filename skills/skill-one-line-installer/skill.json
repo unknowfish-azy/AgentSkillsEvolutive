@@ -1,0 +1,26 @@
+{
+  "name": "skill-one-line-installer",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/skill-one-line-installer",
+  "domain": "dev/skill-install",
+  "one_liner": "把 GitHub 上的 Agent Skill 一句话装进 Claude Code / Codex / Cursor / WorkBuddy，并给出聊天模型回退方案。",
+  "input_formats": [
+    "skill-repo-url",
+    "assistant-type"
+  ],
+  "output_formats": [
+    "installed-skill-directory",
+    "new-session-instruction"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "npx（方式一）或 git（方式二/三）或手工解压 ZIP"
+  ],
+  "not_for": [
+    "纯网页聊天窗口直接安装",
+    "无文件写入权限的助手"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "source": "飞书文档整理 + 上游 MIT 仓库"
+}

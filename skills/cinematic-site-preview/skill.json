@@ -1,0 +1,26 @@
+{
+  "name": "cinematic-site-preview",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/cinematic-site-preview",
+  "domain": "dev/local-preview",
+  "one_liner": "本地预览零依赖叙事站并处理黑屏、python 命令缺失、改动不刷新、手机竖屏与减少动态效果。",
+  "input_formats": [
+    "static-site-directory"
+  ],
+  "output_formats": [
+    "localhost-preview-url",
+    "troubleshooting-result"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "Python>=3.8（或 Windows 的 py 启动器）",
+    "现代浏览器"
+  ],
+  "not_for": [
+    "线上部署",
+    "需要构建步骤的项目"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "source": "飞书文档整理 + 上游 MIT 仓库"
+}

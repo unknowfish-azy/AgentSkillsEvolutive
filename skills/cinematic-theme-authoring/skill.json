@@ -1,0 +1,29 @@
+{
+  "name": "cinematic-theme-authoring",
+  "version": "0.1.0",
+  "status": "beta",
+  "branch": "skill/cinematic-theme-authoring",
+  "domain": "web/theme-authoring",
+  "one_liner": "编写或修改 cinematic-scroll-story 的 theme.js：章节、标题、HUD、布局、转场、场景配色与中文排版。",
+  "input_formats": [
+    "topic-brief",
+    "facts",
+    "theme.js"
+  ],
+  "output_formats": [
+    "theme.js",
+    "chapter-outline"
+  ],
+  "entrypoint": "SKILL.md",
+  "requires": [
+    "文本编辑器",
+    "references/design-spec.md"
+  ],
+  "not_for": [
+    "改引擎 engine.js",
+    "生成 3D 镜头",
+    "无事实依据地编造品牌数据"
+  ],
+  "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
+  "source": "飞书文档整理 + 上游 MIT 仓库"
+}
