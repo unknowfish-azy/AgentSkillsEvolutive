@@ -134,3 +134,5 @@ skills/nba-cv-pipeline/
 | `unknowfish-azy/NBA-CV-dataChanges` | 数据清单、标注样本、指标 | 未见许可声明，按原始仓库为准 |
 
 逐文件映射见 `references/provenance.md`。二次分发前请确认后三个仓库的许可。
+
+`LICENSE`（MIT，版权归 NBA CV Tools contributors）只覆盖 `NBAcv-py-tools` 新写的工具代码，**不包括**视频、模型权重、第三方依赖、源对话记录与标注数据；这些资产按各自来源与约定单独处理。
