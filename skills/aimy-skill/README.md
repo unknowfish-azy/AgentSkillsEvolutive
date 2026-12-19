@@ -75,3 +75,5 @@ python -m aimy_mcp.server
 | 日期 | 版本 | 变更 |
 | --- | --- | --- |
 | 2026-12-19 | 0.1.0 | 从上游 v3.8.1 首次登记入库，建立 `skill/aimy-skill` 分支 |
+
+> 本地入库说明：本机安全软件拦截了 `tools/file_upload.py` 与 `ai-mian/hack-skills/skills/upload-insecure-files/SCENARIOS.md`，这两个文件未随本分支入库；依赖它们的上传相关命令需从上游仓库另行获取。
