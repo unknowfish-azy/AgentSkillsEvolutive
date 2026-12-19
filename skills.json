@@ -1260,6 +1260,41 @@
       ],
       "evidence_policy": "unknown 优先；每条结论含接口、参数、payload、响应差异与复现步骤；报告前人工复测。",
       "provenance": "https://github.com/Prohao42/aimy-skill"
+    },
+    {
+      "name": "ai-research-writing",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/ai-research-writing",
+      "domain": "doc/research-writing",
+      "one_liner": "AI 科研写作路由技能：按任务在 18 个实战 Prompt 模板与 5 个论文写作 Agent Skill 之间选型，给出输入、产出与上游原文链接。",
+      "input_formats": [
+        "chinese-draft",
+        "english-draft",
+        "latex-fragment",
+        "docx-outline",
+        "research-repo",
+        "writing-task"
+      ],
+      "output_formats": [
+        "prompt-selection",
+        "writing-workflow",
+        "review-checklist",
+        "latex-table",
+        "figure-caption"
+      ],
+      "entrypoint": "SKILL.md",
+      "requires": [
+        "一个能读取链接的 AI 助手",
+        "可选：Node.js 20.6+ 与 Git（安装 OpenSkills）"
+      ],
+      "not_for": [
+        "把模板原文当成本仓库原创",
+        "虚构参考文献或实验数值",
+        "替代审稿人的实质学术判断"
+      ],
+      "evidence_policy": "unknown 优先；引用与数值必须可核实，无法核实标 [CITATION NEEDED] / placeholder。",
+      "provenance": "https://github.com/Leey21/awesome-ai-research-writing"
     }
   ]
 }
