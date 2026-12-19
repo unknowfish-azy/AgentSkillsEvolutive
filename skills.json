@@ -2,7 +2,7 @@
   "schema": "agentskills.catalog/1.0",
   "name": "AgentSkillsEvolutive",
   "description": "持续进化的 Agent Skills 仓库：主干放目录与契约，每个技能在自己的分支上迭代叠加，走向 AGI。",
-  "updated": "2026-12-16",
+  "updated": "2026-12-19",
   "reading_order": [
     "README.md",
     "skills.json",
@@ -1226,6 +1226,40 @@
       ],
       "evidence_policy": "unknown 优先；结论带来源，分数不写成校准概率。",
       "source": "飞书文档整理 + 上游 MIT 仓库"
+    },
+    {
+      "name": "aimy-skill",
+      "version": "0.1.0",
+      "status": "beta",
+      "branch": "skill/aimy-skill",
+      "domain": "security/pentest",
+      "one_liner": "AI 原生渗透测试工具包：统一 check() 接口与结构化 JSON，覆盖信息收集、注入检测、攻击链验证与报告；仅限授权环境。",
+      "input_formats": [
+        "target-url",
+        "target-host",
+        "session-id",
+        "cli-args",
+        "mcp-tool-call"
+      ],
+      "output_formats": [
+        "json/check-result",
+        "jsonl/report",
+        "evidence",
+        "markdown-report"
+      ],
+      "entrypoint": "python main.py <command>",
+      "requires": [
+        "Python>=3.9",
+        "pip install -e .",
+        "可选：Kali 工具链 / 浏览器 / OOB 服务"
+      ],
+      "not_for": [
+        "未授权目标",
+        "生产环境盲扫",
+        "把工具输出当作已确认漏洞"
+      ],
+      "evidence_policy": "unknown 优先；每条结论含接口、参数、payload、响应差异与复现步骤；报告前人工复测。",
+      "provenance": "https://github.com/Prohao42/aimy-skill"
     }
   ]
 }

@@ -8,7 +8,7 @@
 ![data](https://img.shields.io/badge/data-local--first-orange)
 ![upstream](https://img.shields.io/badge/upstream-self--hosted-lightgrey)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![skills](https://img.shields.io/badge/skills-45-brightgreen)
+![skills](https://img.shields.io/badge/skills-46-brightgreen)
 
 ---
 
@@ -39,7 +39,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 
 ## 技能目录（Catalog）
 
-共 **45** 个技能：2 个既有稳定技能 + **43 个新增**（37 个来自本机 C/D/E 盘技能资产，6 个由飞书文档《cinematic-scroll-story》按功能模块整理）。来源与口径见 [`docs/INVENTORY.md`](docs/INVENTORY.md) 与 [`docs/FEISHU-INTAKE.md`](docs/FEISHU-INTAKE.md)。
+共 **46** 个技能：2 个既有稳定技能 + **44 个新增**（37 个来自本机 C/D/E 盘技能资产，6 个由飞书文档《cinematic-scroll-story》按功能模块整理，1 个来自 Prohao42/aimy-skill）。来源与口径见 [`docs/INVENTORY.md`](docs/INVENTORY.md) 与 [`docs/FEISHU-INTAKE.md`](docs/FEISHU-INTAKE.md)。
 
 | # | 技能 | 一句话作用 | 吃进去 | 吐出来 | 分支 | 入口 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -88,6 +88,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 | 43 | `cinematic-depth-planner` | 为滚动叙事章节选择 2D / 2.5D / 3D 三档立体感，并准备分层素材或 Blender + ffmpeg 预渲染镜头。 | chapter-outline, depth-level, image-generator or Blender | asset-prompts, layered-images, prerendered-video | `skill/cinematic-depth-planner` | `SKILL.md` | v0.1.0 · beta |
 | 44 | `cinematic-site-preview` | 本地预览零依赖叙事站并处理黑屏、python 命令缺失、改动不刷新、手机竖屏与减少动态效果。 | static-site-directory | localhost-preview-url, troubleshooting-result | `skill/cinematic-site-preview` | `SKILL.md` | v0.1.0 · beta |
 | 45 | `cinematic-static-publish` | 把叙事站静态目录发布到 GitHub Pages / Netlify / Vercel / Cloudflare Pages，并清理示例素材与核对许可。 | publish-ready-site-directory, host-choice | public-url, publish-checklist | `skill/cinematic-static-publish` | `SKILL.md` | v0.1.0 · beta |
+| 46 | `aimy-skill` | AI 原生渗透测试工具包：统一 check() 接口与结构化 JSON，覆盖信息收集、注入检测、攻击链验证与报告；仅限授权环境。 | target-url, target-host, session-id | json/check-result, jsonl/report, evidence | `skill/aimy-skill` | `python main.py <command>` | v0.1.0 · beta |
 
 > 每个技能的详细摘要卡在 `skills/<name>/README.md`，机器可读字段在 `skills/<name>/skill.json`。
 > 完整来源清单与扫描口径见 [`docs/INVENTORY.md`](docs/INVENTORY.md)。
@@ -143,6 +144,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 | chapter-outline | `cinematic-depth-planner` | web/3d-assets |
 | static-site-directory | `cinematic-site-preview` | dev/local-preview |
 | publish-ready-site-directory | `cinematic-static-publish` | dev/static-publish |
+| target-url | `aimy-skill` | security/pentest |
 
 选不出来时：先看 `skills.json` 里每个技能的 `input_formats` 与 `output_formats`，格式对不上就不要硬套；正确做法是返回"无匹配技能"并列出候选格式。
 
@@ -155,7 +157,7 @@ Agent 不需要下载整个仓库来找工具：先看目录，命中格式，�
 ```text
 AgentSkillsEvolutive/
 ├── README.md                  # 本文件：总目录 + 选择逻辑 + 进化理念
-├── skills.json                # 机器可读目录：45 个技能的 name / branch / formats / entrypoint
+├── skills.json                # 机器可读目录：46 个技能的 name / branch / formats / entrypoint
 ├── LICENSE                    # MIT（代码与数据许可分离声明）
 ├── docs/
 │   ├── ADOPTION.md            # 给 Agent / 模型的调用契约
@@ -165,7 +167,7 @@ AgentSkillsEvolutive/
     ├── demo-video-director/   # 摘要卡（完整代码在同名分支）
     │   ├── README.md
     │   └── skill.json
-    └── <其余 43 个技能>/  # 同上
+    └── <其余 44 个技能>/  # 同上
 ```
 
 技能分支内部结构（以各分支 `SKILL.md` 为准）：
@@ -238,6 +240,7 @@ skills/<name>/
 | `skill/cinematic-depth-planner` | cinematic-depth-planner | chapter-outline, depth-level | v0.1.0 · beta |
 | `skill/cinematic-site-preview` | cinematic-site-preview | static-site-directory | v0.1.0 · beta |
 | `skill/cinematic-static-publish` | cinematic-static-publish | publish-ready-site-directory, host-choice | v0.1.0 · beta |
+| `skill/aimy-skill` | aimy-skill | target-url, target-host | v0.1.0 · beta |
 
 进化规则（详见 `docs/EVOLUTION.md`）：
 
@@ -318,7 +321,7 @@ git clone -b skill/browser-scout --single-branch \
 
 | 日期 | 版本 | 变更 |
 | --- | --- | --- |
-| 2026-12-16 | 1.0.0 | 建立目录与契约；登记 45 个技能；新增 43 条技能分支；补充 AGI 进化理念与本地资产清单。 |
+| 2026-12-16 | 1.0.0 | 建立目录与契约；登记 46 个技能；新增 44 条技能分支；补充 AGI 进化理念与本地资产清单。 |
 | 2026-12-16 | 0.2.0 | 既有技能 `demo-video-director` v1.0.0、`nba-cv-pipeline` v1.1.0 稳定入库。 |
 
 ### 路线图
